@@ -25,6 +25,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module spi_slave #(
+    parameter TARGET = "FPGA",
     parameter DW = 32                    // maximum word width (<= 32)
 ) (
     input  wire          clk,
@@ -45,15 +46,10 @@ module spi_slave #(
     output reg           rx_valid,
     output reg  [DW-1:0] rx_data
 );
-    (* ASYNC_REG = "TRUE" *) reg sclk_q1 = 1'b0, sclk_q2 = 1'b0, mosi_q1 = 1'b0, mosi_q2 = 1'b0;
-    (* ASYNC_REG = "TRUE" *) reg cs_q1 = 1'b1, cs_q2 = 1'b1;
+    wire sclk_q2, mosi_q2, cs_q2;
+    cdc_sync #(.TARGET(TARGET), .W(3), .STAGES(2), .INIT(3'b100)) u_sync (.clk(clk), .d({cs_n, mosi, sclk}), .q({cs_q2, mosi_q2, sclk_q2}));
     reg sclk_q3, cs_q3;
-
-    always @(posedge clk) begin
-        sclk_q1 <= sclk;  sclk_q2 <= sclk_q1;  sclk_q3 <= sclk_q2;
-        mosi_q1 <= mosi;  mosi_q2 <= mosi_q1;
-        cs_q1   <= cs_n;  cs_q2   <= cs_q1;    cs_q3   <= cs_q2;
-    end
+    always @(posedge clk) begin sclk_q3 <= sclk_q2; cs_q3 <= cs_q2; end
 
     wire sel   = ~cs_q2;
     wire lead  = sel && (sclk_q2 != cfg_cpol) && (sclk_q3 == cfg_cpol);

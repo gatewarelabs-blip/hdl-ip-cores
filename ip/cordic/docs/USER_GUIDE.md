@@ -61,3 +61,27 @@ scale linearly with `ITER*(2*(W+G)+PW+ZG)`. Run `vivado/synth_ooc.tcl` for actua
 
 ## 9. Limitations
 Rotation mode only (no vectoring / magnitude-phase mode, no hyperbolic or linear modes). No saturation.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Run `python scripts/run_tests.py --target ASIC cordic` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of cordic](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 882 | 890 | 0 | 0 | +2.076 | 795 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of cordic](fig_waveform.svg)
+
+<!-- perf:end -->

@@ -29,7 +29,31 @@ A polynomial term x^(d-j) means tap bit j-1. Examples: 802.11 x^7+x^4+1 -> LMAX 
 `tb/tb_scrambler.v`: seven configurations (various widths, polynomials, bit orders, valid gaps, sync) against an independent bit-serial model; PRBS7 start pattern, period 127 and 64 ones; additive round trip; multiplicative round trip with a wrong descrambler seed. Run: `python scripts/run_tests.py scrambler`.
 
 ## 6. Limitations
-Fixed polynomial per instance; LMAX >= 1. Synthesis results are not yet published.
+Fixed polynomial per instance; LMAX >= 1.
 
 ## 7. descrambler (counterpart)
 `rtl/descrambler.v` is the receive-side counterpart under its own name: `descrambler` has the same parameters as `scrambler` except `MULTIPLICATIVE` replaces `MODE` (1 = self-synchronising descrambler, scrambler MODE 1 on the transmit side; 0 = additive, same TAPS / SEED as the transmitter and `sync` with the first word). Ports are identical. `tb/tb_descrambler.v` (run by `python scripts/run_tests.py scrambler`) round-trips additive and multiplicative streams with random valid gaps; the multiplicative descrambler starts from a deliberately wrong seed and must recover. Breaking the wrapper's mode selection makes it fail.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Run `python scripts/run_tests.py --target ASIC scrambler` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of scrambler](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 12 | 16 | 0 | 0 | +2.703 | >800 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of scrambler](fig_waveform.svg)
+
+<!-- perf:end -->

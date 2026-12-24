@@ -5,7 +5,7 @@ module fft_chk #(parameter LOG2N = 6, parameter W = 16, parameter TW = 16, param
     input wire clk, input wire rst, output reg done, output reg [31:0] errs, output real maxerr_o
 );
     localparam N = 1 << LOG2N;
-    localparam NF = 4;
+    localparam NF = 5;
     localparam real PI = 3.14159265358979;
 
     reg in_valid = 0;
@@ -51,7 +51,7 @@ module fft_chk #(parameter LOG2N = 6, parameter W = 16, parameter TW = 16, param
 
     always @(posedge clk) if (out_valid) begin
         f = n_out / N; m = n_out % N;
-        if (f < NF - 1) begin
+        if (f < NF - 2) begin
             k = bitrev(m);
             if (m == 0 && !out_first) begin errs = errs + 1; $display("out_first misplaced"); end
             ar = 0.0; ai = 0.0;
@@ -74,7 +74,7 @@ module fft_chk #(parameter LOG2N = 6, parameter W = 16, parameter TW = 16, param
     end
 
     initial begin
-        wait (n_out >= (NF-1)*N);
+        wait (n_out >= (NF-2)*N);
         repeat (3) @(posedge clk);
         maxerr_o = maxerr;
         done = 1;

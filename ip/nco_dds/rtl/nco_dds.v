@@ -13,6 +13,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module nco_dds #(
+    parameter TARGET = "FPGA",
     parameter PHW  = 32,
     parameter W    = 16,
     parameter PW   = 18,                 // phase bits into the CORDIC (<= PHW)
@@ -48,7 +49,7 @@ module nco_dds #(
         end
     end
 
-    cordic_rot #(.W(W), .PW(PW), .ITER(ITER)) u_cordic (
+    cordic_rot #(.TARGET(TARGET), .W(W), .PW(PW), .ITER(ITER)) u_cordic (
         .clk(clk), .rst(rst),
         .in_valid(v_r), .x_in(X0), .y_in({W{1'b0}}),
         .phase(ph_r[PHW-1 -: PW]),

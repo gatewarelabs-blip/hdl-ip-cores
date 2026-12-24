@@ -29,6 +29,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module scrambler #(
+    parameter TARGET = "FPGA",
     parameter DW        = 8,                 // bits per clock
     parameter LMAX      = 7,                 // LFSR length (state bits)
     parameter [LMAX-1:0] TAPS = 7'h48,

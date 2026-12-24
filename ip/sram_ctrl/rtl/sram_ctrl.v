@@ -26,6 +26,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module sram_ctrl #(
+    parameter TARGET = "FPGA",
     parameter AW   = 18,
     parameter DW   = 16,
     parameter T_RD = 2,

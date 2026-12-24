@@ -51,10 +51,34 @@ neighbour's `in_credit[W]`. N and S are connected in the same way. LOCAL is your
 random traffic: random destinations (including the local node), packet lengths from 1 to 7 flits and random
 back-pressure at the sinks. It checks that every packet arrives exactly once at the right node on the VC it was
 sent on, flits arrive in order with the right length, nothing leaves the mesh, no FIFO overflows and nothing deadlocks.
-Run with `python scripts/run_tests.py noc_router`. Simulation only (Icarus Verilog); not synthesised.
+Run with `python scripts/run_tests.py noc_router`. Simulation with Icarus Verilog; see Performance for the Vivado results.
 
 ## 8. Limitations
 * Fixed XY routing (no adaptive or table routing), mesh topology only, no QoS priorities, no multicast.
 * The VC is chosen by the sender and kept end to end (no VC re-allocation).
 * The router does not split or reorder packets across VCs. Deadlock freedom relies on XY routing and a mesh topology.
 * The router has no network interface. Packetising, destination lookup and end-to-end ordering are the user's job.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Memories are written as arrays: they infer block or distributed RAM in an FPGA flow. In an ASIC flow they become flip-flop arrays; for larger sizes replace them with the foundry's memory-compiler macros behind the same interface. The testbench passes in both modes. Run `python scripts/run_tests.py --target ASIC noc_router` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of noc_router](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 1928 | 770 | 0 | 0 | +0.083 | 308 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of noc_router](fig_waveform.svg)
+
+<!-- perf:end -->

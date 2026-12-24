@@ -63,7 +63,11 @@ Every IP has a user guide in `ip/<name>/docs/USER_GUIDE.md`: parameters, ports, 
 ### On the roadmap
 Advanced editions of the crossbar, DMA and NoC router (pipelining, multiple outstanding transactions, scatter-gather, adaptive routing and QoS), and further interfaces. Roadmap items are not available yet.
 
+**FPGA and ASIC.** Every module has a `TARGET` parameter (`"FPGA"` by default, `"ASIC"`). The two differ only where silicon and FPGAs differ: clock-domain synchronisers use vendor attributes and power-up values in the FPGA mode and plain flip-flops in the ASIC mode, and there are no `initial` blocks in the logic. Memories infer RAM on FPGAs and become flip-flop arrays in an ASIC flow (swap in memory-compiler macros for large sizes). `python scripts/run_tests.py --target ASIC` re-runs the whole regression in ASIC mode.
+
 Design rules: no latches, no combinational loops, synchronous resets only where needed, one clock per module unless it is a CDC block, all parameters documented in the file header.
+
+![Fmax of every core](docs/fmax_all.svg)
 
 ## Quick start
 
@@ -96,7 +100,7 @@ scripts/          run_tests.py, gen_tables.py (CORDIC arctan / FFT twiddle gener
 ```
 
 ## Status and honesty note
-All testbenches pass in Icarus Verilog; DSP cores are checked against floating-point reference models, and the SoC cores against protocol-checking behavioural models (the NoC router in whole random-traffic meshes). The Vivado Tcl scripts have **not yet been run**, so no utilisation or timing figures are quoted; run `synth_ooc.tcl` for your target part and tool version. The cores are verified in simulation only and are not certified or silicon-proven; standard-compliance testing is the integrator's responsibility.
+All testbenches pass in Icarus Verilog; DSP cores are checked against floating-point reference models, and the SoC cores against protocol-checking behavioural models (the NoC router in whole random-traffic meshes). Post-route Vivado 2026.2 results for every core are in [docs/PERFORMANCE.md](docs/PERFORMANCE.md) (Artix UltraScale+ `xcau10p`, 300 MHz constraint, default parameters); they are indicative, not sign-off numbers. The cores are verified in simulation (and timing-checked in Vivado) but are not certified or silicon-proven; standard-compliance testing is the integrator's responsibility.
 
 ## Support this work
 If these cores save you time, please consider supporting further open-source IP development:

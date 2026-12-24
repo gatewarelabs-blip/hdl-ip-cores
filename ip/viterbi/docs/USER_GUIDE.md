@@ -28,4 +28,28 @@ Ports: `clk`, `rst`, `in_valid`, `in_s0`, `in_s1` (soft values of code bits 0 an
 `tb/tb_viterbi.v`: noise-free decoding at rate 1/2 and punctured 3/4 is error-free. Noisy runs at Eb/N0 = 3 dB (rate 1/2) and 5 dB (rate 3/4) must stay below 3e-3 BER and far below the uncoded error rate. Run: `python scripts/run_tests.py viterbi`.
 
 ## 6. Limitations
-Fixed code per instance, rate 1/2 mother code only. Register exchange costs 2^(K-1) x DEPTH flip-flops, which grows quickly with K (a traceback design would be smaller for large K). Not tested against any standard's conformance vectors. Synthesis results are not yet published.
+Fixed code per instance, rate 1/2 mother code only. Register exchange costs 2^(K-1) x DEPTH flip-flops, which grows quickly with K (a traceback design would be smaller for large K). Not tested against any standard's conformance vectors.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Memories are written as arrays: they infer block or distributed RAM in an FPGA flow. In an ASIC flow they become flip-flop arrays; for larger sizes replace them with the foundry's memory-compiler macros behind the same interface. The testbench passes in both modes. Run `python scripts/run_tests.py --target ASIC viterbi` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of viterbi](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 4089 | 4166 | 0 | 0 | +0.945 | 419 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of viterbi](fig_waveform.svg)
+
+<!-- perf:end -->

@@ -6,6 +6,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module conv_deinterleaver #(
+    parameter TARGET = "FPGA",
     parameter DW = 8,
     parameter B  = 12,
     parameter M  = 17
@@ -18,7 +19,7 @@ module conv_deinterleaver #(
     output wire                     out_valid,
     output wire [DW-1:0]            out_data
 );
-    conv_interleaver #(.DW(DW), .B(B), .M(M), .DEINT(1)) u (
+    conv_interleaver #(.TARGET(TARGET), .DW(DW), .B(B), .M(M), .DEINT(1)) u (
         .clk(clk), .rst(rst), .in_valid(in_valid), .in_first(in_first),
         .in_data(in_data), .out_valid(out_valid), .out_data(out_data));
 endmodule

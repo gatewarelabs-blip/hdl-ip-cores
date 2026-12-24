@@ -47,3 +47,27 @@ pointer hold when `advance = 0`; then **run-time masks** (a disabled requester i
 ## 7. Limitations
 Equal priority only (no weights/QoS); output is combinational - register it if timing requires and use `advance`
 accordingly.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Run `python scripts/run_tests.py --target ASIC rr_arbiter` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of rr_arbiter](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 15 | 4 | 0 | 0 | +2.509 | >800 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of rr_arbiter](fig_waveform.svg)
+
+<!-- perf:end -->

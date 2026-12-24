@@ -33,7 +33,11 @@ if {[file exists [file join $ipdir sim.f]]} {
 }
 
 set generics {}
-synth_design -top $IP_TOP -part $part -mode out_of_context {*}[expr {[llength $generics] ? [list -generic {*}$generics] : {}}]
+# optional, set in ip/<name>/ip.tcl
+if {[info exists IP_GENERICS]} { set generics $IP_GENERICS }
+set gargs {}
+foreach g $generics { lappend gargs -generic $g }
+synth_design -top $IP_TOP -part $part -mode out_of_context {*}$gargs
 
 # one clock constraint on every clock-like port
 set period [expr {1000.0 / $mhz}]

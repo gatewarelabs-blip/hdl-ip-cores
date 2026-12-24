@@ -39,4 +39,28 @@ Latency: N low-rate samples in the comb section plus N+1 clocks in the integrato
 `tb/tb_cic_interpolator.v`, for (N, R) = (3,4), (4,16), (2,8), (1,5), (3,2): the impulse response is compared with the N-fold convolution of a length-R boxcar (this fixes the delay D), then a random sequence with random gaps in `en` is compared bit-exactly with the integer model y[m] = (sum x[n]*h[m - n*R - D]) >> ((N-1)*ceil(log2 R)). Deliberately broken versions (no zero stuffing, wrong register width) were confirmed to fail. Run: `python scripts/run_tests.py cic_interpolator`.
 
 ## 7. Limitations
-Fixed ratio per instance; differential delay 1; truncation, no rounding or saturation. Synthesis results are not yet published.
+Fixed ratio per instance; differential delay 1; truncation, no rounding or saturation.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Run `python scripts/run_tests.py --target ASIC cic_interpolator` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of cic_interpolator](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 218 | 308 | 0 | 0 | +2.027 | 766 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of cic_interpolator](fig_waveform.svg)
+
+<!-- perf:end -->

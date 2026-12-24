@@ -16,6 +16,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module ddc #(
+    parameter TARGET = "FPGA",
     parameter W      = 16,
     parameter PHW    = 32,
     parameter ITER   = 16,
@@ -36,7 +37,7 @@ module ddc #(
     wire                lo_valid;
     wire signed [W-1:0] lo_cos, lo_sin;
 
-    nco_dds #(.PHW(PHW), .W(W), .PW(18), .ITER(ITER)) u_nco (
+    nco_dds #(.TARGET(TARGET), .PHW(PHW), .W(W), .PW(18), .ITER(ITER)) u_nco (
         .clk(clk), .rst(rst), .en(in_valid), .ftw(ftw), .poff({PHW{1'b0}}),
         .out_valid(lo_valid), .cos_o(lo_cos), .sin_o(lo_sin));
 
@@ -61,9 +62,9 @@ module ddc #(
     end
 
     wire vi, vq;
-    cic_decimator #(.W(W), .N(CIC_N), .R(CIC_R), .OUT_W(W)) u_cic_i (
+    cic_decimator #(.TARGET(TARGET), .W(W), .N(CIC_N), .R(CIC_R), .OUT_W(W)) u_cic_i (
         .clk(clk), .rst(rst), .in_valid(mv), .in_data(mi), .out_valid(vi), .out_data(out_i));
-    cic_decimator #(.W(W), .N(CIC_N), .R(CIC_R), .OUT_W(W)) u_cic_q (
+    cic_decimator #(.TARGET(TARGET), .W(W), .N(CIC_N), .R(CIC_R), .OUT_W(W)) u_cic_q (
         .clk(clk), .rst(rst), .in_valid(mv), .in_data(mq), .out_valid(vq), .out_data(out_q));
 
     assign out_valid = vi;

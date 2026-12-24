@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module viterbi_decoder #(
+    parameter TARGET = "FPGA",
     parameter K       = 7,
     parameter G0      = 121,                 // 8'o171
     parameter G1      = 91,                  // 8'o133

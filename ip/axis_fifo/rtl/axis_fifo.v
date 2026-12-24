@@ -11,6 +11,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module axis_fifo #(
+    parameter TARGET = "FPGA",
     parameter DW = 32,
     parameter UW = 1,                   // tuser width (>= 1; tie off if unused)
     parameter AW = 9                    // depth 2**AW
@@ -43,7 +44,7 @@ module axis_fifo #(
     wire [PW-1:0] dout;
     wire          rd_en;
 
-    sync_fifo #(.DW(PW), .AW(AW)) u_ram (
+    sync_fifo #(.TARGET(TARGET), .DW(PW), .AW(AW)) u_ram (
         .clk(clk), .rst(rst),
         .wr_en(s_tvalid), .din({s_tuser, s_tlast, s_tdata}), .full(full),
         .rd_en(rd_en), .dout(dout), .dout_valid(arr), .empty(empty),

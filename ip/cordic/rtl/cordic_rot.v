@@ -18,6 +18,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module cordic_rot #(
+    parameter TARGET = "FPGA",
     parameter W    = 16,
     parameter PW   = 16,
     parameter ITER = 16,
@@ -61,7 +62,7 @@ module cordic_rot #(
     generate
         for (i = 0; i < ITER; i = i + 1) begin : g_it
             wire [31:0] at;
-            cordic_atan u_atan (.i(i[4:0]), .turns(at));
+            cordic_atan #(.TARGET(TARGET)) u_atan (.i(i[4:0]), .turns(at));
             wire signed [ZW-1:0] ai = (at + (32'd1 << (31 - ZW))) >> (32 - ZW);
 
             wire d_pos = ~zs[i][ZW-1];                 // z >= 0 -> rotate +

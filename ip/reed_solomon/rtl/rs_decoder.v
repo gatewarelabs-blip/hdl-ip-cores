@@ -25,6 +25,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module rs_decoder #(
+    parameter TARGET = "FPGA",
     parameter M    = 8,
     parameter POLY = 285,
     parameter T    = 8,
@@ -52,8 +53,10 @@ module rs_decoder #(
     localparam NW  = $clog2(NS + 1) + 1;
     localparam DW  = $clog2(T + 1) + 1;
 
+    // synthesis translate_off
     initial if (NS < 3 * T + 8)
         $display("rs_decoder WARNING: NS < 3T+8, full throughput not guaranteed");
+    // synthesis translate_on
 
     // ------------------------------------------------------------------
     // GF(2^M) helpers
@@ -92,9 +95,12 @@ module rs_decoder #(
         end
     endfunction
 
-    reg [M-1:0] inv_rom [0:ORD];
-    integer ri;
-    initial for (ri = 0; ri <= ORD; ri = ri + 1) inv_rom[ri] = ginv(ri);
+    // inverse table as constant logic (no initial block: identical for FPGA and ASIC)
+    wire [(ORD+1)*M-1:0] inv_flat;
+    genvar gri;
+    generate for (gri = 0; gri <= ORD; gri = gri + 1) begin : g_inv
+        assign inv_flat[gri*M +: M] = ginv(gri);
+    end endgenerate
 
     // ------------------------------------------------------------------
     // 1. input counter, ring buffer, syndromes
@@ -295,7 +301,7 @@ module rs_decoder #(
     reg [DW-1:0] nerr2;
     always @(posedge clk) begin
         v2 <= rst ? 1'b0 : v1; f2 <= f1; l2 <= l1; root2 <= root1;
-        inv2 <= inv_rom[O1]; OM2 <= OM1; xf2 <= xf1; d2 <= d1;
+        inv2 <= inv_flat[O1*M +: M]; OM2 <= OM1; xf2 <= xf1; d2 <= d1;
         fail2 <= (nr_now != deg1) | bad_now;
         nerr2 <= deg1;
     end

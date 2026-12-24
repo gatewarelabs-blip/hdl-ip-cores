@@ -30,4 +30,28 @@ Syndrome unit (2T constant multipliers) while the block streams into a ring buff
 `tb/tb_reed_solomon.v`: four codes (RS(204,188), RS(255,239) with FCR = 1, RS(48,40) with FCR = 112, a GF(16) code), each with 0 to T+2 injected errors per block, random error positions and values, back-to-back blocks; error count and failure flag checked. Encoder parity also compared with an independent Python model. Run: `python scripts/run_tests.py reed_solomon`.
 
 ## 7. Limitations
-No erasure decoding. When more than T errors occur the failure flag is raised for almost all, but not provably all, cases (inherent to bounded-distance decoding). Not checked against any standard's conformance vectors. Synthesis results are not yet published.
+No erasure decoding. When more than T errors occur the failure flag is raised for almost all, but not provably all, cases (inherent to bounded-distance decoding). Not checked against any standard's conformance vectors.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. The decoder's inverse table is constant logic (no `initial` block), so it is identical for both targets. Memories are written as arrays: they infer block or distributed RAM in an FPGA flow. In an ASIC flow they become flip-flop arrays; for larger sizes replace them with the foundry's memory-compiler macros behind the same interface. The testbench passes in both modes. Run `python scripts/run_tests.py --target ASIC reed_solomon` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of reed_solomon](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 1624 | 960 | 0 | 1 | +0.601 | 366 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of reed_solomon](fig_waveform.svg)
+
+<!-- perf:end -->

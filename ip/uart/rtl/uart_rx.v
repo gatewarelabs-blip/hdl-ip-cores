@@ -14,6 +14,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module uart_rx #(
+    parameter TARGET = "FPGA",
     parameter DATA_BITS = 8              // maximum data bits (<= 15)
 ) (
     input  wire                     clk,
@@ -31,18 +32,14 @@ module uart_rx #(
 );
     localparam S_IDLE = 3'd0, S_START = 3'd1, S_DATA = 3'd2, S_PAR = 3'd3, S_STOP = 3'd4;
 
-    (* ASYNC_REG = "TRUE" *) reg rx_q1 = 1'b1, rx_q2 = 1'b1;
+    wire rx_q2;
+    cdc_sync #(.TARGET(TARGET), .W(1), .STAGES(2), .INIT(1'b1)) u_sync (.clk(clk), .d(rxd), .q(rx_q2));
     reg [2:0]           state;
     reg [15:0]          cnt, div_r;
     reg [3:0]           idx, nb;
     reg [1:0]           pm;
     reg [DATA_BITS-1:0] sh;
     reg                 pacc, perr;
-
-    always @(posedge clk) begin
-        rx_q1 <= rxd;
-        rx_q2 <= rx_q1;
-    end
 
     always @(posedge clk) begin
         m_valid <= 1'b0;

@@ -17,6 +17,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module fft_r2sdf #(
+    parameter TARGET = "FPGA",
     parameter LOG2N = 6,
     parameter W     = 16,
     parameter TW    = 16
@@ -44,7 +45,7 @@ module fft_r2sdf #(
     genvar s;
     generate
         for (s = 0; s < LOG2N; s = s + 1) begin : g_stage
-            fft_r2sdf_stage #(.W(W), .TW(TW), .D_LOG2(LOG2N - 1 - s)) u (
+            fft_r2sdf_stage #(.TARGET(TARGET), .W(W), .TW(TW), .D_LOG2(LOG2N - 1 - s)) u (
                 .clk(clk), .rst(rst),
                 .v_in(v[s]),   .xr_in(re[s]),   .xi_in(im[s]),
                 .v_out(v[s+1]), .xr_out(re[s+1]), .xi_out(im[s+1]));

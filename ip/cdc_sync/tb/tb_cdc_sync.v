@@ -1,5 +1,5 @@
 // Self-checking testbench for cdc_sync: checks the exact latency (STAGES clocks), that W-bit
-// vectors pass bit-exact, and that the power-up value is zero. Several W / STAGES combinations.
+// vectors pass bit-exact, and that the FPGA power-up value is zero (the ASIC target has none). Several W / STAGES combinations.
 `timescale 1ns/1ps
 module cdc_chk #(parameter W = 1, parameter STAGES = 2, parameter SEED = 1) (input clk, output reg [31:0] errs, output reg fin);
     reg  [W-1:0] d;
@@ -11,7 +11,7 @@ module cdc_chk #(parameter W = 1, parameter STAGES = 2, parameter SEED = 1) (inp
     initial begin
         errs = 0; fin = 0; d = 0; seed = SEED;
         for (i = 0; i <= STAGES; i = i + 1) hist[i] = 0;
-        if (q !== {W{1'b0}}) errs = errs + 1;                       // power-up value
+        if (dut.TARGET == "FPGA" && q !== {W{1'b0}}) errs = errs + 1;   // FPGA power-up value (ASIC flops have none)
         for (n = 0; n < 400; n = n + 1) begin
             @(negedge clk);
             r = $random(seed);

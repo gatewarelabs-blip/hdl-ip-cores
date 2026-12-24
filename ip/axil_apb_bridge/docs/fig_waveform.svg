@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 334" width="920" height="334" font-family="Consolas,Menlo,monospace" font-size="12">
+<rect width="100%" height="100%" fill="#0b1220"/>
+<text x="12" y="20" fill="#e6edf7" font-size="13" font-weight="bold">axil_apb_bridge: simulated waveform from the testbench (Icarus Verilog)</text>
+<line x1="229.4" y1="28" x2="229.4" y2="312" stroke="#1d2a44" stroke-width="1"/>
+<text x="229.4" y="326" fill="#6f84a8" text-anchor="middle" font-size="10">26500 ns</text>
+<line x1="328.1" y1="28" x2="328.1" y2="312" stroke="#1d2a44" stroke-width="1"/>
+<text x="328.1" y="326" fill="#6f84a8" text-anchor="middle" font-size="10">26550 ns</text>
+<line x1="426.7" y1="28" x2="426.7" y2="312" stroke="#1d2a44" stroke-width="1"/>
+<text x="426.7" y="326" fill="#6f84a8" text-anchor="middle" font-size="10">26600 ns</text>
+<line x1="525.3" y1="28" x2="525.3" y2="312" stroke="#1d2a44" stroke-width="1"/>
+<text x="525.3" y="326" fill="#6f84a8" text-anchor="middle" font-size="10">26650 ns</text>
+<line x1="623.9" y1="28" x2="623.9" y2="312" stroke="#1d2a44" stroke-width="1"/>
+<text x="623.9" y="326" fill="#6f84a8" text-anchor="middle" font-size="10">26700 ns</text>
+<line x1="722.5" y1="28" x2="722.5" y2="312" stroke="#1d2a44" stroke-width="1"/>
+<text x="722.5" y="326" fill="#6f84a8" text-anchor="middle" font-size="10">26750 ns</text>
+<line x1="821.1" y1="28" x2="821.1" y2="312" stroke="#1d2a44" stroke-width="1"/>
+<text x="821.1" y="326" fill="#6f84a8" text-anchor="middle" font-size="10">26800 ns</text>
+<text x="182" y="53.0" fill="#9db4d8" text-anchor="end">clk</text>
+<path d="M190.0 59.0 L199.9 59.0 L199.9 39.0 L209.7 39.0 L209.7 59.0 L219.6 59.0 L219.6 39.0 L229.4 39.0 L229.4 59.0 L239.3 59.0 L239.3 39.0 L249.2 39.0 L249.2 59.0 L259.0 59.0 L259.0 39.0 L268.9 39.0 L268.9 59.0 L278.8 59.0 L278.8 39.0 L288.6 39.0 L288.6 59.0 L298.5 59.0 L298.5 39.0 L308.3 39.0 L308.3 59.0 L318.2 59.0 L318.2 39.0 L328.1 39.0 L328.1 59.0 L337.9 59.0 L337.9 39.0 L347.8 39.0 L347.8 59.0 L357.6 59.0 L357.6 39.0 L367.5 39.0 L367.5 59.0 L377.4 59.0 L377.4 39.0 L387.2 39.0 L387.2 59.0 L397.1 59.0 L397.1 39.0 L406.9 39.0 L406.9 59.0 L416.8 59.0 L416.8 39.0 L426.7 39.0 L426.7 59.0 L436.5 59.0 L436.5 39.0 L446.4 39.0 L446.4 59.0 L456.2 59.0 L456.2 39.0 L466.1 39.0 L466.1 59.0 L476.0 59.0 L476.0 39.0 L485.8 39.0 L485.8 59.0 L495.7 59.0 L495.7 39.0 L505.6 39.0 L505.6 59.0 L515.4 59.0 L515.4 39.0 L525.3 39.0 L525.3 59.0 L535.1 59.0 L535.1 39.0 L545.0 39.0 L545.0 59.0 L554.9 59.0 L554.9 39.0 L564.7 39.0 L564.7 59.0 L574.6 59.0 L574.6 39.0 L584.4 39.0 L584.4 59.0 L594.3 59.0 L594.3 39.0 L604.2 39.0 L604.2 59.0 L614.0 59.0 L614.0 39.0 L623.9 39.0 L623.9 59.0 L633.8 59.0 L633.8 39.0 L643.6 39.0 L643.6 59.0 L653.5 59.0 L653.5 39.0 L663.3 39.0 L663.3 59.0 L673.2 59.0 L673.2 39.0 L683.1 39.0 L683.1 59.0 L692.9 59.0 L692.9 39.0 L702.8 39.0 L702.8 59.0 L712.6 59.0 L712.6 39.0 L722.5 39.0 L722.5 59.0 L732.4 59.0 L732.4 39.0 L742.2 39.0 L742.2 59.0 L752.1 59.0 L752.1 39.0 L761.9 39.0 L761.9 59.0 L771.8 59.0 L771.8 39.0 L781.7 39.0 L781.7 59.0 L791.5 59.0 L791.5 39.0 L801.4 39.0 L801.4 59.0 L811.2 59.0 L811.2 39.0 L821.1 39.0 L821.1 59.0 L831.0 59.0 L831.0 39.0 L840.8 39.0 L840.8 59.0 L850.7 59.0 L850.7 39.0 L860.6 39.0 L860.6 59.0 L870.4 59.0 L870.4 39.0 L880.3 39.0 L880.3 59.0 L890.1 59.0 L890.1 39.0 L900.0 39.0 L900.0 59.0 L900.0 59.0" fill="none" stroke="#7a8bad" stroke-width="1.6"/>
+<text x="182" y="83.0" fill="#9db4d8" text-anchor="end">wready</text>
+<path d="M190.0 89.0 L367.5 89.0 L367.5 69.0 L377.4 69.0 L377.4 89.0 L594.3 89.0 L594.3 69.0 L614.0 69.0 L614.0 89.0 L831.0 89.0 L831.0 69.0 L850.7 69.0 L850.7 89.0 L900.0 89.0" fill="none" stroke="#4ad6c0" stroke-width="1.6"/>
+<text x="182" y="113.0" fill="#9db4d8" text-anchor="end">araddr[15]</text>
+<path d="M190.0 109.0 l3 -10 h33.4 l3 10 l-3 10 h-33.4 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="209.7" y="113.0" fill="#cfe2ff" text-anchor="middle" font-size="11">0100</text>
+<path d="M229.4 109.0 l3 -10 h132.1 l3 10 l-3 10 h-132.1 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="298.5" y="113.0" fill="#cfe2ff" text-anchor="middle" font-size="11">0FFC</text>
+<path d="M367.5 109.0 l3 -10 h230.7 l3 10 l-3 10 h-230.7 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="485.8" y="113.0" fill="#cfe2ff" text-anchor="middle" font-size="11">0020</text>
+<path d="M604.2 109.0 l3 -10 h270.1 l3 10 l-3 10 h-270.1 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="742.2" y="113.0" fill="#cfe2ff" text-anchor="middle" font-size="11">008C</text>
+<path d="M880.3 109.0 l3 -10 h13.7 l3 10 l-3 10 h-13.7 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="182" y="143.0" fill="#9db4d8" text-anchor="end">awaddr[15]</text>
+<path d="M190.0 139.0 l3 -10 h171.5 l3 10 l-3 10 h-171.5 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="278.8" y="143.0" fill="#cfe2ff" text-anchor="middle" font-size="11">007C</text>
+<path d="M367.5 139.0 l3 -10 h92.6 l3 10 l-3 10 h-92.6 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="416.8" y="143.0" fill="#cfe2ff" text-anchor="middle" font-size="11">00E0</text>
+<path d="M466.1 139.0 l3 -10 h309.6 l3 10 l-3 10 h-309.6 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="623.9" y="143.0" fill="#cfe2ff" text-anchor="middle" font-size="11">003C</text>
+<path d="M781.7 139.0 l3 -10 h112.3 l3 10 l-3 10 h-112.3 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="840.8" y="143.0" fill="#cfe2ff" text-anchor="middle" font-size="11">0030</text>
+<text x="182" y="173.0" fill="#9db4d8" text-anchor="end">paddr[15]</text>
+<path d="M190.0 169.0 l3 -10 h43.3 l3 10 l-3 10 h-43.3 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="214.7" y="173.0" fill="#cfe2ff" text-anchor="middle" font-size="11">0100</text>
+<path d="M239.3 169.0 l3 -10 h132.1 l3 10 l-3 10 h-132.1 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="308.3" y="173.0" fill="#cfe2ff" text-anchor="middle" font-size="11">0FFC</text>
+<path d="M377.4 169.0 l3 -10 h92.6 l3 10 l-3 10 h-92.6 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="426.7" y="173.0" fill="#cfe2ff" text-anchor="middle" font-size="11">00E0</text>
+<path d="M476.0 169.0 l3 -10 h132.1 l3 10 l-3 10 h-132.1 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="545.0" y="173.0" fill="#cfe2ff" text-anchor="middle" font-size="11">0020</text>
+<path d="M614.0 169.0 l3 -10 h132.1 l3 10 l-3 10 h-132.1 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="683.1" y="173.0" fill="#cfe2ff" text-anchor="middle" font-size="11">003C</text>
+<path d="M752.1 169.0 l3 -10 h92.6 l3 10 l-3 10 h-92.6 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="801.4" y="173.0" fill="#cfe2ff" text-anchor="middle" font-size="11">008C</text>
+<path d="M850.7 169.0 l3 -10 h43.3 l3 10 l-3 10 h-43.3 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="875.3" y="173.0" fill="#cfe2ff" text-anchor="middle" font-size="11">0030</text>
+<text x="182" y="203.0" fill="#9db4d8" text-anchor="end">prdata[31]</text>
+<path d="M190.0 199.0 l3 -10 h358.9 l3 10 l-3 10 h-358.9 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="372.4" y="203.0" fill="#cfe2ff" text-anchor="middle" font-size="11">DEAD0000</text>
+<path d="M554.9 199.0 l3 -10 h230.7 l3 10 l-3 10 h-230.7 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="673.2" y="203.0" fill="#cfe2ff" text-anchor="middle" font-size="11">B38DFA66</text>
+<path d="M791.5 199.0 l3 -10 h102.5 l3 10 l-3 10 h-102.5 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="845.8" y="203.0" fill="#cfe2ff" text-anchor="middle" font-size="11">EE00C22D</text>
+<text x="182" y="233.0" fill="#9db4d8" text-anchor="end">pwdata[31]</text>
+<path d="M190.0 229.0 l3 -10 h181.4 l3 10 l-3 10 h-181.4 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="283.7" y="233.0" fill="#cfe2ff" text-anchor="middle" font-size="11">1AB11D35</text>
+<path d="M377.4 229.0 l3 -10 h230.7 l3 10 l-3 10 h-230.7 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="495.7" y="233.0" fill="#cfe2ff" text-anchor="middle" font-size="11">6259BFC4</text>
+<path d="M614.0 229.0 l3 -10 h230.7 l3 10 l-3 10 h-230.7 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="732.4" y="233.0" fill="#cfe2ff" text-anchor="middle" font-size="11">C9FDF293</text>
+<path d="M850.7 229.0 l3 -10 h43.3 l3 10 l-3 10 h-43.3 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="182" y="263.0" fill="#9db4d8" text-anchor="end">rdata[31]</text>
+<path d="M190.0 259.0 l3 -10 h3.9 l3 10 l-3 10 h-3.9 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<path d="M199.9 259.0 l3 -10 h368.7 l3 10 l-3 10 h-368.7 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="387.2" y="263.0" fill="#cfe2ff" text-anchor="middle" font-size="11">DEAD0000</text>
+<path d="M574.6 259.0 l3 -10 h230.7 l3 10 l-3 10 h-230.7 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="692.9" y="263.0" fill="#cfe2ff" text-anchor="middle" font-size="11">B38DFA66</text>
+<path d="M811.2 259.0 l3 -10 h82.8 l3 10 l-3 10 h-82.8 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="855.6" y="263.0" fill="#cfe2ff" text-anchor="middle" font-size="11">EE00C22D</text>
+<text x="182" y="293.0" fill="#9db4d8" text-anchor="end">wdata[31]</text>
+<path d="M190.0 289.0 l3 -10 h171.5 l3 10 l-3 10 h-171.5 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="278.8" y="293.0" fill="#cfe2ff" text-anchor="middle" font-size="11">1AB11D35</text>
+<path d="M367.5 289.0 l3 -10 h92.6 l3 10 l-3 10 h-92.6 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="416.8" y="293.0" fill="#cfe2ff" text-anchor="middle" font-size="11">6259BFC4</text>
+<path d="M466.1 289.0 l3 -10 h309.6 l3 10 l-3 10 h-309.6 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="623.9" y="293.0" fill="#cfe2ff" text-anchor="middle" font-size="11">C9FDF293</text>
+<path d="M781.7 289.0 l3 -10 h112.3 l3 10 l-3 10 h-112.3 z" fill="#13294b" stroke="#5aa2ff" stroke-width="1"/>
+<text x="840.8" y="293.0" fill="#cfe2ff" text-anchor="middle" font-size="11">2E34895C</text>
+</svg>

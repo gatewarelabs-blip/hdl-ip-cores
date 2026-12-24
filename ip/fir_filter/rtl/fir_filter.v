@@ -14,6 +14,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module fir_filter #(
+    parameter TARGET = "FPGA",
     parameter N      = 8,
     parameter W      = 16,
     parameter CW     = 16,

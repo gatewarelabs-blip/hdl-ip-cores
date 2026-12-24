@@ -43,9 +43,33 @@ axil_apb_bridge #(.AW(16), .DW(32)) u_bridge (
 `tb/tb_axil_apb_bridge.v` drives 730 transfers (reads and writes, some concurrent) into an APB slave model with
 random wait states and an error address range. Protocol checkers verify the SETUP/ACCESS phases, the stability of
 APB signals during a wait, and that every response code matches the expected one. Run with
-`python scripts/run_tests.py axil_apb_bridge`. Simulation only (Icarus Verilog); not synthesised.
+`python scripts/run_tests.py axil_apb_bridge`. Simulation with Icarus Verilog; see Performance for the Vivado results.
 
 ## 7. Limitations
 * Throughput is one access per several clocks (no pipelining), which is normal for an APB bridge.
 * `pprot` is fixed to 0 and AXI `awprot/arprot` are not used.
 * APB write strobes follow `wstrb`; peripherals that ignore `pstrb` must be written with full words.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Run `python scripts/run_tests.py --target ASIC axil_apb_bridge` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of axil_apb_bridge](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 33 | 94 | 0 | 0 | +2.456 | >800 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of axil_apb_bridge](fig_waveform.svg)
+
+<!-- perf:end -->

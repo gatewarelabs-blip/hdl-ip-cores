@@ -11,6 +11,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module rr_arbiter #(
+    parameter TARGET = "FPGA",
     parameter N = 4                     // >= 2
 ) (
     input  wire         clk,

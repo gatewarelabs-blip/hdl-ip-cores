@@ -1,0 +1,40 @@
+# Measured results
+
+Post-route, out-of-context Vivado 2026.2 runs for **xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2)** with a 300 MHz clock constraint, default parameters of each core's primary module. Fmax = 1 / (period - WNS), shown as `>800` when it exceeds what a clock tree can use. Indicative figures, not sign-off numbers.
+
+![Fmax of every core](fmax_all.svg)
+
+| IP | LUT | FF | DSP | BRAM | WNS @ 300 MHz (ns) | Est. Fmax (MHz) | Timing |
+|---|---:|---:|---:|---:|---:|---:|---|
+| async_fifo | 29 | 49 | 0 | 0 | +2.178 | >800 | met |
+| axi_dma | 170 | 162 | 0 | 0 | +0.686 | 378 | met |
+| axil_apb_bridge | 33 | 94 | 0 | 0 | +2.456 | >800 | met |
+| axil_crossbar | 255 | 21 | 0 | 0 | +1.687 | 607 | met |
+| axil_regfile | 84 | 290 | 0 | 0 | +1.656 | 596 | met |
+| axis_fifo | 76 | 92 | 0 | 0.5 | +1.325 | 498 | met |
+| cdc_sync | 0 | 2 | 0 | 0 | +2.946 | >800 | met |
+| cic_decimator | 260 | 410 | 0 | 0 | +2.342 | >800 | met |
+| cic_interpolator | 218 | 308 | 0 | 0 | +2.027 | 766 | met |
+| cordic | 882 | 890 | 0 | 0 | +2.076 | 795 | met |
+| crc_gen | 53 | 32 | 0 | 0 | +2.255 | >800 | met |
+| ddc | 1428 | 1800 | 2 | 0 | +0.877 | 407 | met |
+| dram_ctrl | 583 | 819 | 0 | 0 | +0.131 | 312 | met |
+| duc | 1376 | 1614 | 2 | 0 | +1.766 | 638 | met |
+| fft | 797 | 761 | 20 | 3 | +0.531 | 357 | met |
+| fir_filter | 38 | 1 | 16 | 0 | +2.446 | >800 | met |
+| i2c_master | 59 | 76 | 0 | 0 | +1.775 | 642 | met |
+| i2c_slave | 52 | 37 | 0 | 0 | +1.997 | 748 | met |
+| interleaver | 96 | 53 | 0 | 0 | +1.606 | 579 | met |
+| nco_dds | 932 | 948 | 0 | 0 | +1.986 | 742 | met |
+| noc_router | 1928 | 770 | 0 | 0 | +0.083 | 308 | met |
+| reed_solomon | 1624 | 960 | 0 | 1 | +0.601 | 366 | met |
+| rr_arbiter | 15 | 4 | 0 | 0 | +2.509 | >800 | met |
+| scrambler | 12 | 16 | 0 | 0 | +2.703 | >800 | met |
+| spi_master | 394 | 152 | 0 | 0 | +1.347 | 503 | met |
+| spi_slave | 151 | 118 | 0 | 0 | +1.802 | 653 | met |
+| sram_ctrl | 38 | 76 | 0 | 0 | +1.904 | 700 | met |
+| sync_fifo | 29 | 19 | 0 | 0 | +1.754 | 633 | met |
+| uart | 52 | 59 | 0 | 0 | +1.786 | 646 | met |
+| viterbi | 4089 | 4166 | 0 | 0 | +0.945 | 419 | met |
+
+30 of 30 measured cores meet 300 MHz.

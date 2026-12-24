@@ -17,6 +17,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module spi_master #(
+    parameter TARGET = "FPGA",
     parameter DW = 32                    // maximum word width
 ) (
     input  wire          clk,

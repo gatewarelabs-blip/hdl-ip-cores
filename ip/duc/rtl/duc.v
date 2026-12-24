@@ -15,13 +15,14 @@
 //      en       high-rate output sample strobe (one out_data per en pulse)
 //      in_req   high when the next en pulse consumes in_i / in_q; present the
 //               next baseband sample and keep it stable while in_req is high.
-//  * Latency from en to out_valid: ITER + 3 clocks.
+//  * Latency from en to out_valid: ITER + 6 clocks.
 //
 //  The ADVANCED version makes ratio, scaling and LO phase run-time inputs and
 //  adds a complex (I/Q) output for quadrature DACs.
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module duc #(
+    parameter TARGET = "FPGA",
     parameter W      = 16,
     parameter PHW    = 32,
     parameter ITER   = 16,
@@ -42,15 +43,15 @@ module duc #(
 
     wire                lo_valid;
     wire signed [W-1:0] lo_cos, lo_sin;
-    nco_dds #(.PHW(PHW), .W(W), .PW(18), .ITER(ITER)) u_nco (
+    nco_dds #(.TARGET(TARGET), .PHW(PHW), .W(W), .PW(18), .ITER(ITER)) u_nco (
         .clk(clk), .rst(rst), .en(en), .ftw(ftw), .poff({PHW{1'b0}}),
         .out_valid(lo_valid), .cos_o(lo_cos), .sin_o(lo_sin));
 
     wire cv_i, cv_q, rq_q;
     wire signed [W-1:0] ci, cq;
-    cic_interpolator #(.W(W), .N(CIC_N), .R(CIC_R), .OUT_W(W)) u_cic_i (
+    cic_interpolator #(.TARGET(TARGET), .W(W), .N(CIC_N), .R(CIC_R), .OUT_W(W)) u_cic_i (
         .clk(clk), .rst(rst), .en(en), .in_req(in_req), .in_data(in_i), .out_valid(cv_i), .out_data(ci));
-    cic_interpolator #(.W(W), .N(CIC_N), .R(CIC_R), .OUT_W(W)) u_cic_q (
+    cic_interpolator #(.TARGET(TARGET), .W(W), .N(CIC_N), .R(CIC_R), .OUT_W(W)) u_cic_q (
         .clk(clk), .rst(rst), .en(en), .in_req(rq_q), .in_data(in_q), .out_valid(cv_q), .out_data(cq));
 
     // align the interpolated baseband with the LO (CIC output appears 1 clock after en)
@@ -65,13 +66,22 @@ module duc #(
     wire signed [W-1:0] i_al = di[DL-1];
     wire signed [W-1:0] q_al = dq[DL-1];
 
-    // mixer: out = I*cos - Q*sin, rounded, saturated
-    wire signed [2*W:0] mix = i_al * lo_cos - q_al * lo_sin;
-    wire signed [2*W:0] rnd = (mix + (1 <<< (W - 2))) >>> (W - 1);
+    // mixer: out = I*cos - Q*sin, rounded, saturated. Four register stages (operands,
+    // products, difference, saturated result) so the multipliers run at the full clock.
+    reg signed [W-1:0]   a_r, b_r, c_r, d_r;
+    reg signed [2*W-1:0] m1, m2;
+    reg signed [2*W:0]   mixr;
+    reg [2:0]            vpipe;
+    localparam signed [2*W:0] RNDC = (1 <<< (W - 2));
     localparam signed [2*W:0] MAXV = (1 <<< (W - 1)) - 1;
     localparam signed [2*W:0] MINV = -(1 <<< (W - 1));
+    wire signed [2*W:0] rnd = mixr >>> (W - 1);
     always @(posedge clk) begin
-        out_valid <= rst ? 1'b0 : lo_valid;
-        out_data  <= (rnd > MAXV) ? MAXV[W-1:0] : (rnd < MINV) ? MINV[W-1:0] : rnd[W-1:0];
+        a_r <= i_al; b_r <= lo_cos; c_r <= q_al; d_r <= lo_sin;     // stage 1
+        m1  <= a_r * b_r; m2 <= c_r * d_r;                            // stage 2
+        mixr <= m1 - m2 + RNDC;                                       // stage 3
+        out_data  <= (rnd > MAXV) ? MAXV[W-1:0] : (rnd < MINV) ? MINV[W-1:0] : rnd[W-1:0];   // stage 4
+        vpipe <= rst ? 3'b000 : {vpipe[1:0], lo_valid};
+        out_valid <= rst ? 1'b0 : vpipe[2];
     end
 endmodule

@@ -18,7 +18,7 @@
 //  per bit: set-up, SCL high (clock-stretch wait), sample, SCL low.
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
-module i2c_master (
+module i2c_master #(parameter TARGET = "FPGA") (
     input  wire       clk,
     input  wire       rst,
 
@@ -57,11 +57,8 @@ module i2c_master (
     reg [7:0]    tx_sh, rx_sh;
     reg          sample;
 
-    (* ASYNC_REG = "TRUE" *) reg scl_q1 = 1'b1, scl_q2 = 1'b1, sda_q1 = 1'b1, sda_q2 = 1'b1;
-    always @(posedge clk) begin
-        scl_q1 <= scl_i; scl_q2 <= scl_q1;
-        sda_q1 <= sda_i; sda_q2 <= sda_q1;
-    end
+    wire scl_q2, sda_q2;
+    cdc_sync #(.TARGET(TARGET), .W(2), .STAGES(2), .INIT(2'b11)) u_sync (.clk(clk), .d({sda_i, scl_i}), .q({sda_q2, scl_q2}));
 
     assign cmd_ready = (st == S_IDLE) && !rsp_valid;
 

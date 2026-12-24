@@ -20,7 +20,7 @@
 //    stop        a STOP condition was seen.
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
-module i2c_slave (
+module i2c_slave #(parameter TARGET = "FPGA") (
     input  wire       clk,
     input  wire       rst,
 
@@ -40,12 +40,13 @@ module i2c_slave (
     output reg        tx_taken,
     output reg        stop
 );
-    (* ASYNC_REG = "TRUE" *) reg scl_q1 = 1'b1, scl_q2 = 1'b1, sda_q1 = 1'b1, sda_q2 = 1'b1;
-    reg scl_q3 = 1'b1, sda_q3 = 1'b1;
-    always @(posedge clk) begin
-        scl_q1 <= scl_i; scl_q2 <= scl_q1; scl_q3 <= scl_q2;
-        sda_q1 <= sda_i; sda_q2 <= sda_q1; sda_q3 <= sda_q2;
-    end
+    wire scl_q2, sda_q2;
+    cdc_sync #(.TARGET(TARGET), .W(2), .STAGES(2), .INIT(2'b11)) u_sync (.clk(clk), .d({sda_i, scl_i}), .q({sda_q2, scl_q2}));
+    reg scl_q3, sda_q3;
+    generate if (TARGET == "FPGA") begin : g_init
+        initial begin scl_q3 = 1'b1; sda_q3 = 1'b1; end
+    end endgenerate
+    always @(posedge clk) begin scl_q3 <= scl_q2; sda_q3 <= sda_q2; end
     wire scl_s = scl_q2, sda_s = sda_q2;
     wire rise  = scl_q2 & ~scl_q3;
     wire fall  = ~scl_q2 & scl_q3;

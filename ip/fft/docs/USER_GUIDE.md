@@ -17,7 +17,7 @@ The **advanced edition** (commercial) selects the transform size (2 to 1024) and
 
 ## 4. Behaviour
 - Input is in natural order. **Output is in bit-reversed order**: output index m of a frame is bin bitrev(m). Reorder downstream or consume as is for filtering and detection.
-- Feed frames back-to-back. The start-up garbage is suppressed. The last frame needs N-1 further input samples to flush through.
+- Feed frames back-to-back. The start-up garbage is suppressed. The last frame needs N-1 + 3*(LOG2N-1) further input samples to flush through (the twiddle multipliers are pipelined three stages deep for 300 MHz operation).
 - Forward transform X[k] = (1/N) * sum x[n] e^(-j2pi kn/N).
 
 ## 5. Accuracy
@@ -30,7 +30,31 @@ The testbench accepts at most 4 LSB absolute error against a floating-point DFT 
 `tb/tb_fft.v`: four sizes, four random frames each (one is a pure tone), random input gaps for one instance, bin order and `out_first` checked. Run: `python scripts/run_tests.py fft`.
 
 ## 8. Limitations
-Fixed size per instance; forward only; radix-2 only; maximum 1024 points; bit-reversed output. Synthesis results are not yet published.
+Fixed size per instance; forward only; radix-2 only; maximum 1024 points; bit-reversed output.
 
 ## ifft_r2sdf (counterpart)
 `rtl/ifft_r2sdf.v` is the inverse transform with the same parameters, ports, bit-reversed output order and 1/N scaling as `fft_r2sdf`. It uses the identity IFFT(x) = swap(FFT(swap(x))) (swap exchanges real and imaginary parts), so it reuses the forward datapath with no extra logic and no extra latency. `tb/tb_ifft.v` (run by `python scripts/run_tests.py fft`) checks N = 2, 16, 64 (with gaps) and 1024 against a floating-point inverse DFT within the same tolerance as the forward test. A non-swapping version was confirmed to fail.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Memories are written as arrays: they infer block or distributed RAM in an FPGA flow. In an ASIC flow they become flip-flop arrays; for larger sizes replace them with the foundry's memory-compiler macros behind the same interface. The testbench passes in both modes. Run `python scripts/run_tests.py --target ASIC fft` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of fft](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 797 | 761 | 20 | 3 | +0.531 | 357 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of fft](fig_waveform.svg)
+
+<!-- perf:end -->

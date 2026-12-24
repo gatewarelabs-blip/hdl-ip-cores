@@ -43,9 +43,33 @@ Hold `src_addr`, `dst_addr` and `len_words` stable only at the `start` pulse. Th
 `tb/tb_axi_dma.v` uses a 64 KB AXI slave model with random ready and latency. It checks that no burst crosses 4 KB,
 burst length, size and type, `wlast`, alignment, and the copied data, over directed and 40 random copies. It also
 injects read-error and write-error windows and checks the partial copy and that `err` clears on the next transfer.
-Run with `python scripts/run_tests.py axi_dma`. Simulation only (Icarus Verilog); not synthesised.
+Run with `python scripts/run_tests.py axi_dma`. Simulation with Icarus Verilog; see Performance for the Vivado results.
 
 ## 7. Limitations
 * Single descriptor, no scatter-gather, no interrupt, no register interface.
 * Always incrementing addresses, always aligned full-width transfers.
 * Store-and-forward: the buffer holds one burst (`MAXBEATS` words), so a larger `MAXBEATS` uses more memory.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Memories are written as arrays: they infer block or distributed RAM in an FPGA flow. In an ASIC flow they become flip-flop arrays; for larger sizes replace them with the foundry's memory-compiler macros behind the same interface. The testbench passes in both modes. Run `python scripts/run_tests.py --target ASIC axi_dma` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of axi_dma](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 170 | 162 | 0 | 0 | +0.686 | 378 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of axi_dma](fig_waveform.svg)
+
+<!-- perf:end -->

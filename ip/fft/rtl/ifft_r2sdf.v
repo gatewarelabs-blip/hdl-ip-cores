@@ -14,6 +14,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module ifft_r2sdf #(
+    parameter TARGET = "FPGA",
     parameter LOG2N = 6,
     parameter W     = 16,
     parameter TW    = 16
@@ -29,7 +30,7 @@ module ifft_r2sdf #(
     output wire signed [W-1:0] out_im
 );
     wire signed [W-1:0] f_re, f_im;
-    fft_r2sdf #(.LOG2N(LOG2N), .W(W), .TW(TW)) u_fft (
+    fft_r2sdf #(.TARGET(TARGET), .LOG2N(LOG2N), .W(W), .TW(TW)) u_fft (
         .clk(clk), .rst(rst), .in_valid(in_valid), .in_re(in_im), .in_im(in_re),
         .out_valid(out_valid), .out_first(out_first), .out_re(f_re), .out_im(f_im));
     assign out_re = f_im;

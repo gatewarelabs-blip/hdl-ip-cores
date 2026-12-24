@@ -26,7 +26,7 @@ The **advanced edition** (commercial) makes the interpolation ratio and scaling 
 | `en` | in | High-rate output sample strobe, one `out_data` per pulse |
 | `in_req` | out | High when the next `en` consumes `in_i` / `in_q` |
 | `in_i`, `in_q` | in | Baseband sample (signed W bits), stable while `in_req` is high |
-| `out_valid` | out | One pulse per `en`, ITER + 3 clocks later |
+| `out_valid` | out | One pulse per `en`, ITER + 6 clocks later (the mixer is pipelined in four stages for 300 MHz) |
 | `out_data[W-1:0]` | out | Real output, rounded and saturated |
 
 ## 4. How it works
@@ -44,4 +44,28 @@ Two `cic_interpolator` instances (I and Q) and a CORDIC-based `nco_dds` run from
 Broken versions (wrong sign of the sine term, delay alignment off by one, no saturation) were confirmed to fail. Run: `python scripts/run_tests.py duc`.
 
 ## 7. Limitations
-Fixed ratio and scaling per instance; LO phase offset fixed to 0; real output only. Synthesis results are not yet published.
+Fixed ratio and scaling per instance; LO phase offset fixed to 0; real output only.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Run `python scripts/run_tests.py --target ASIC duc` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of duc](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 1376 | 1614 | 2 | 0 | +1.766 | 638 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of duc](fig_waveform.svg)
+
+<!-- perf:end -->

@@ -26,7 +26,31 @@ A full-scale tone at the LO frequency gives I = A/2 and Q = 0 (the other half si
 `tb/tb_ddc.v`: a real tone is down-converted and its measured magnitude and phase rotation are compared with theory (within about 1 percent). Run: `python scripts/run_tests.py ddc`.
 
 ## 6. Limitations
-Fixed ratio and scaling; no LO phase input; truncating CIC output. Synthesis results are not yet published.
+Fixed ratio and scaling; no LO phase input; truncating CIC output.
 
 ## Counterpart
 Counterpart: `duc` is the transmit-side up-converter (CIC interpolation + NCO mixer).
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Run `python scripts/run_tests.py --target ASIC ddc` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of ddc](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 1428 | 1800 | 2 | 0 | +0.877 | 407 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of ddc](fig_waveform.svg)
+
+<!-- perf:end -->

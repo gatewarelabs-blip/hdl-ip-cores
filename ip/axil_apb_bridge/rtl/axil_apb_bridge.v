@@ -14,6 +14,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module axil_apb_bridge #(
+    parameter TARGET = "FPGA",
     parameter AW = 16,
     parameter DW = 32
 ) (

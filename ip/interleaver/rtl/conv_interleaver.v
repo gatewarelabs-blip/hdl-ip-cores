@@ -19,6 +19,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module conv_interleaver #(
+    parameter TARGET = "FPGA",
     parameter DW    = 8,
     parameter B     = 12,
     parameter M     = 17,
@@ -42,7 +43,11 @@ module conv_interleaver #(
     reg [DW-1:0]  mem [0:(1<<AW)-1];
     reg [AW-1:0]  ptr [0:B-1];
     integer       mi;
-    initial for (mi = 0; mi < (1<<AW); mi = mi + 1) mem[mi] = 0;     // defined start (FPGA init)
+    // FPGA: the RAM starts as zeros, so the "empty" start-up fill is deterministic.
+    // ASIC: no power-up value exists; the first (B-1)*M*B output symbols (the fill) are undefined.
+    generate if (TARGET == "FPGA") begin : g_init
+        initial for (mi = 0; mi < (1<<AW); mi = mi + 1) mem[mi] = 0;
+    end endgenerate
 
     reg [BW-1:0]  br;                          // current branch
     reg [AW-1:0]  base;                        // start address of branch br

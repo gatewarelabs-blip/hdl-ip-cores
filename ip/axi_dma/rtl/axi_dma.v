@@ -20,6 +20,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module axi_dma #(
+    parameter TARGET = "FPGA",
     parameter AW       = 32,
     parameter DW       = 32,
     parameter LW       = 16,                 // width of the word counter

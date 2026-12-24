@@ -72,3 +72,27 @@ sending two bytes); no SMBus timeout. SCL stretching is detected only while SCL 
 
 ## Counterpart
 Counterpart: `i2c_slave` (address match, read / write, clock stretching).
+
+## FPGA and ASIC target
+The SCL/SDA input synchroniser is a `cdc_sync` instance: `TARGET = "FPGA"` adds the vendor attributes and a defined power-up value, `"ASIC"` uses plain flops. Add `cdc_sync` to the file list. Everything else is identical. Run `python scripts/run_tests.py --target ASIC i2c_master` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of i2c_master](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 59 | 76 | 0 | 0 | +1.775 | 642 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of i2c_master](fig_waveform.svg)
+
+<!-- perf:end -->

@@ -12,6 +12,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module sync_fifo #(
+    parameter TARGET = "FPGA",
     parameter DW = 8,
     parameter AW = 4                 // depth = 2**AW
 ) (

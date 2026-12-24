@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module axil_crossbar #(
+    parameter TARGET = "FPGA",
     parameter NM = 2,
     parameter NS = 2,
     parameter AW = 32,

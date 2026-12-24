@@ -39,6 +39,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module dram_ctrl #(
+    parameter TARGET = "FPGA",
     parameter ROW_W  = 13,
     parameter BANK_W = 2,
     parameter COL_W  = 10,

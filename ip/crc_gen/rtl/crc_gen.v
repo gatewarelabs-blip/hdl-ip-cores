@@ -21,6 +21,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module crc_gen #(
+    parameter TARGET = "FPGA",
     parameter WIDTH   = 32,
     parameter DW      = 8,
     parameter [WIDTH-1:0] POLY   = 32'h04C11DB7,

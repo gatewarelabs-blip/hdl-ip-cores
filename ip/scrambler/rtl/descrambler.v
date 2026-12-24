@@ -8,6 +8,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module descrambler #(
+    parameter TARGET = "FPGA",
     parameter DW        = 8,
     parameter LMAX      = 7,
     parameter [LMAX-1:0] TAPS = 7'h48,
@@ -23,7 +24,7 @@ module descrambler #(
     output wire            out_valid,
     output wire [DW-1:0]   out_data
 );
-    scrambler #(.DW(DW), .LMAX(LMAX), .TAPS(TAPS), .SEED(SEED),
+    scrambler #(.TARGET(TARGET), .DW(DW), .LMAX(LMAX), .TAPS(TAPS), .SEED(SEED),
                 .MODE(MULTIPLICATIVE ? 2 : 0), .MSB_FIRST(MSB_FIRST)) u (
         .clk(clk), .rst(rst), .sync(sync), .in_valid(in_valid), .in_data(in_data),
         .out_valid(out_valid), .out_data(out_data));

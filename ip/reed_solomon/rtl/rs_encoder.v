@@ -15,6 +15,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module rs_encoder #(
+    parameter TARGET = "FPGA",
     parameter M    = 8,
     parameter POLY = 285,
     parameter T    = 8,

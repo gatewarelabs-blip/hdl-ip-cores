@@ -26,4 +26,28 @@ Byte-oriented I2C slave: the counterpart of `i2c_master`. 7-bit address (run-tim
 `tb/tb_i2c_slave.v` runs `i2c_master` against `i2c_slave` on a wired-AND bus with a 256-byte pointer memory behind the slave: write and read back, repeated START, a foreign address (no reaction, master sees NACK), master NACK on the last read byte, clock stretching (read data offered 300 clocks late), prescale 4 / 6 / 20, a run-time address change (old address no longer answers), a 16-byte burst read and STOP counting. Broken versions (never ACK, wrong transmit bit order, no stretching, ignoring the master's NACK, no address compare) were confirmed to fail. Run: `python scripts/run_tests.py i2c_slave`.
 
 ## 5. Limitations
-7-bit addressing only (no 10-bit, no general call); write bytes are always ACKed; single master bus (no arbitration); no SCL stretch timeout. Synthesis results are not yet published.
+7-bit addressing only (no 10-bit, no general call); write bytes are always ACKed; single master bus (no arbitration); no SCL stretch timeout.
+
+## FPGA and ASIC target
+The SCL/SDA input synchroniser is a `cdc_sync` instance: `TARGET = "FPGA"` adds the vendor attributes and a defined power-up value, `"ASIC"` uses plain flops. Add `cdc_sync` to the file list. Everything else is identical. Run `python scripts/run_tests.py --target ASIC i2c_slave` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of i2c_slave](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 52 | 37 | 0 | 0 | +1.997 | 748 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of i2c_slave](fig_waveform.svg)
+
+<!-- perf:end -->

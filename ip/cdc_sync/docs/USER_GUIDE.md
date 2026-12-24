@@ -65,3 +65,27 @@ There is no stand-alone testbench because metastability cannot be modelled in RT
 
 ## 9. Limitations
 No reset (by design). Not a substitute for a proper CDC architecture for multi-bit data - use `async_fifo`.
+
+## FPGA and ASIC target
+With `TARGET = "FPGA"` the stages carry `ASYNC_REG`/`SHREG_EXTRACT` attributes and a defined power-up value (`INIT`). With `TARGET = "ASIC"` they are plain flip-flops with no attributes and no power-up value (silicon has none): the output is undefined for the first `STAGES` clocks after power-up. In the ASIC back end place the stages adjacent, keep logic out between them and put a max-delay or synchroniser-cell constraint on the crossing. The testbench checks the zero power-up value in FPGA mode only. Run `python scripts/run_tests.py --target ASIC cdc_sync` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of cdc_sync](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 2 | 0 | 0 | +2.946 | >800 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of cdc_sync](fig_waveform.svg)
+
+<!-- perf:end -->

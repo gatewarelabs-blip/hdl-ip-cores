@@ -19,6 +19,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module interleaver #(
+    parameter TARGET = "FPGA",
     parameter DW    = 8,
     parameter ROWS  = 8,
     parameter COLS  = 16,

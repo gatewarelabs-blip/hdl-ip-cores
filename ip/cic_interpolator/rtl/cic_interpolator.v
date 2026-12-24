@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module cic_interpolator #(
+    parameter TARGET = "FPGA",
     parameter W     = 16,
     parameter N     = 4,
     parameter R     = 16,                // interpolation ratio, >= 2

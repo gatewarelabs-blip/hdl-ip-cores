@@ -14,6 +14,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module cic_decimator #(
+    parameter TARGET = "FPGA",
     parameter W     = 16,
     parameter N     = 4,
     parameter R     = 16,                // decimation ratio, >= 2

@@ -12,6 +12,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module async_fifo #(
+    parameter TARGET = "FPGA",
     parameter DW = 8,
     parameter AW = 4
 ) (
@@ -37,8 +38,8 @@ module async_fifo #(
     wire [AW:0] rgray_w;   // read pointer seen in write domain
     wire [AW:0] wgray_r;   // write pointer seen in read domain
 
-    cdc_sync #(.W(AW+1)) u_r2w (.clk(wclk), .d(rgray), .q(rgray_w));
-    cdc_sync #(.W(AW+1)) u_w2r (.clk(rclk), .d(wgray), .q(wgray_r));
+    cdc_sync #(.TARGET(TARGET), .W(AW+1)) u_r2w (.clk(wclk), .d(rgray), .q(rgray_w));
+    cdc_sync #(.TARGET(TARGET), .W(AW+1)) u_w2r (.clk(rclk), .d(wgray), .q(wgray_r));
 
     // ---------------- write side ----------------
     wire          do_wr    = wr_en & ~wfull;

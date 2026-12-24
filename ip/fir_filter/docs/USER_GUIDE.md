@@ -27,4 +27,28 @@ Choose coefficients scaled so that unity gain equals 2^SHIFT (Q1.15: SHIFT = 15)
 `tb/tb_fir_filter.v`: 9-tap symmetric filter, 3000 random samples with valid gaps, and full-scale bursts to exercise saturation, compared bit-exactly with an integer reference model. Run: `python scripts/run_tests.py fir_filter`.
 
 ## 6. Limitations
-Coefficients are fixed at build time; no symmetry folding or decimation; one sample per clock. Synthesis results are not yet published.
+Coefficients are fixed at build time; no symmetry folding or decimation; one sample per clock.
+
+## FPGA and ASIC target
+Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Run `python scripts/run_tests.py --target ASIC fir_filter` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of fir_filter](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 38 | 1 | 16 | 0 | +2.446 | >800 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of fir_filter](fig_waveform.svg)
+
+<!-- perf:end -->

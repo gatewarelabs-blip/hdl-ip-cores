@@ -4,6 +4,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module deinterleaver #(
+    parameter TARGET = "FPGA",
     parameter DW   = 8,
     parameter ROWS = 8,
     parameter COLS = 16
@@ -19,7 +20,7 @@ module deinterleaver #(
     output wire                     out_first,
     output wire                     out_last
 );
-    interleaver #(.DW(DW), .ROWS(ROWS), .COLS(COLS), .DEINT(1)) u (
+    interleaver #(.TARGET(TARGET), .DW(DW), .ROWS(ROWS), .COLS(COLS), .DEINT(1)) u (
         .clk(clk), .rst(rst), .idle(idle), .in_valid(in_valid), .in_data(in_data),
         .in_ready(in_ready), .out_valid(out_valid), .out_data(out_data),
         .out_first(out_first), .out_last(out_last));

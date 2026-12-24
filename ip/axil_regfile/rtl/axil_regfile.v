@@ -12,6 +12,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module axil_regfile #(
+    parameter TARGET = "FPGA",
     parameter NUM_REGS                       = 8,
     parameter AW                             = 5,   // >= 2 + clog2(NUM_REGS)
     parameter [NUM_REGS-1:0]    RO_MASK      = {NUM_REGS{1'b0}},

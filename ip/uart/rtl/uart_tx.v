@@ -11,6 +11,7 @@
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module uart_tx #(
+    parameter TARGET = "FPGA",
     parameter DATA_BITS = 8              // maximum data bits (<= 15)
 ) (
     input  wire                 clk,

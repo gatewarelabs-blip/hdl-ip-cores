@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Run every IP testbench with Icarus Verilog (open-source, no Vivado needed).
 
-usage:  python scripts/run_tests.py [ip_name ...]
+usage:  python scripts/run_tests.py [--target ASIC] [ip_name ...]
+--target ASIC re-runs every test with the default of each module's TARGET parameter
+switched from "FPGA" to "ASIC" (a temporary copy of the sources is patched).
 Each ip/<name>/sim.f lists files (relative to the ip dir); the last one is the
 testbench. A test passes when the simulation prints "TEST PASSED".
 """
@@ -43,7 +45,20 @@ def run_one(name, d, sim_f):
 def main():
     if not shutil.which("iverilog"):
         sys.exit("iverilog not found in PATH (https://bleyer.org/icarus/ or `apt install iverilog`)")
-    names = sys.argv[1:] or sorted(p.name for p in IP.iterdir() if list(p.glob("sim*.f")))
+    global IP
+    args = sys.argv[1:]
+    if args[:1] == ["--target"]:
+        target = args[1].upper(); args = args[2:]
+        if target not in ("FPGA", "ASIC"):
+            sys.exit("--target must be FPGA or ASIC")
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="gw_" + target.lower() + "_"))
+        shutil.copytree(IP, tmp / "ip")
+        for f in (tmp / "ip").glob("*/rtl/*.v"):
+            t = f.read_text(encoding="utf-8")
+            f.write_text(t.replace('parameter TARGET = "FPGA"', 'parameter TARGET = "%s"' % target), encoding="utf-8")
+        IP = tmp / "ip"
+        print("target:", target, "(sources patched in", tmp, ")")
+    names = args or sorted(p.name for p in IP.iterdir() if list(p.glob("sim*.f")))
     results = [run(n) for n in names]
     sys.exit(0 if all(r for r in results if r is not None) else 1)
 

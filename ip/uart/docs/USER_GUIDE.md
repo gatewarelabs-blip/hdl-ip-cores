@@ -74,3 +74,27 @@ create a frame).
 ## 9. Limitations
 No break detection, no flow control (RTS/CTS), no FIFOs, no oversampling / noise voting (one sample per bit at its
 centre). Auto-baud detection is not included but the run-time divider is what it needs.
+
+## FPGA and ASIC target
+`uart_rx` uses `cdc_sync` for its input synchroniser, so `TARGET` selects the FPGA (attributes, defined power-up) or ASIC (plain flops) version of that synchroniser. Everything else is identical. Run `python scripts/run_tests.py --target ASIC uart` to repeat the tests in ASIC mode.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of uart](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 52 | 59 | 0 | 0 | +1.786 | 646 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of uart](fig_waveform.svg)
+
+<!-- perf:end -->

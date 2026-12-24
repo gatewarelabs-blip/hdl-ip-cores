@@ -2,7 +2,7 @@
 // W_1024^k = cos(2*pi*k/1024) - j*sin(2*pi*k/1024), k = 0..511, 18-bit signed.
 // Output is rounded to TW bits (TW <= 18) and clamped.
 `timescale 1ns/1ps
-module fft_twiddle_rom #(parameter TW = 16) (
+module fft_twiddle_rom #(parameter TARGET = "FPGA", parameter TW = 16) (
     input  wire [8:0]          addr,
     output wire signed [TW-1:0] cos_o,
     output wire signed [TW-1:0] sin_o
