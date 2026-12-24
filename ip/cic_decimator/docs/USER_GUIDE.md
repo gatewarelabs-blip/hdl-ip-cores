@@ -30,3 +30,6 @@ DC gain is R^N. The output is the top OUT_W bits of the BW-bit result, so the ne
 
 ## 7. Limitations
 Fixed ratio per instance; differential delay 1; no output rounding or saturation. Synthesis results are not yet published.
+
+## Counterpart
+Counterpart: `cic_interpolator` raises the sample rate with the same filter structure (used in `duc`).

@@ -43,3 +43,7 @@ Self-checking testbench (`tb/tb_crc_gen.v`): the four presets above against thei
 
 ## 7. Limitations
 One CRC definition per instance; DW must be a multiple of 8; no partial last word (use a DW = 8 engine for the tail). Synthesis results are not yet published.
+
+## crc_check (counterpart)
+`rtl/crc_check.v` verifies a received frame. Same parameters as `crc_gen`. Stream the payload with `valid`; mark the final word with `last` and present the received CRC field on `rx_crc` at that moment (same bit order as the `crc` output of `crc_gen`; for CRC-32 / Ethernet the four FCS bytes in transmission order, first byte in bits 7:0). One clock later `done` pulses with `ok` = (calculated == `rx_crc`) and the calculated value in `crc_calc`. Frames restart from INIT automatically, may follow each other back to back and may contain gaps in `valid`; `init` aborts a partial frame.
+`tb/tb_crc_check.v` (run by `python scripts/run_tests.py crc_gen`) checks CRC-32 on 8 and 32-bit datapaths, CRC-16/CCITT-FALSE and CRC-16/ARC against a software model over 40 frames each: good frames, a flipped CRC bit, a flipped payload bit, with and without gaps, and the "123456789" check value. Broken versions (always ok, no restart, missing xor-out) were confirmed to fail.

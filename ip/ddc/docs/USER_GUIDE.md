@@ -27,3 +27,6 @@ A full-scale tone at the LO frequency gives I = A/2 and Q = 0 (the other half si
 
 ## 6. Limitations
 Fixed ratio and scaling; no LO phase input; truncating CIC output. Synthesis results are not yet published.
+
+## Counterpart
+Counterpart: `duc` is the transmit-side up-converter (CIC interpolation + NCO mixer).

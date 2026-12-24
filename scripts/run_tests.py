@@ -12,10 +12,15 @@ IP = ROOT / "ip"
 
 
 def run(name):
+    """Runs every sim*.f of the IP (sim.f = main testbench, sim_<x>.f = extra ones)."""
     d = IP / name
-    sim_f = d / "sim.f"
-    if not sim_f.exists():
+    lists = sorted(d.glob("sim*.f"))
+    if not lists:
         return None
+    return all([run_one(name, d, f) for f in lists])
+
+
+def run_one(name, d, sim_f):
     files = [str((d / l.strip()).resolve()) for l in sim_f.read_text().splitlines() if l.strip()]
     tb = pathlib.Path(files[-1]).stem
     with tempfile.TemporaryDirectory() as tmp:
@@ -38,7 +43,7 @@ def run(name):
 def main():
     if not shutil.which("iverilog"):
         sys.exit("iverilog not found in PATH (https://bleyer.org/icarus/ or `apt install iverilog`)")
-    names = sys.argv[1:] or sorted(p.name for p in IP.iterdir() if (p / "sim.f").exists())
+    names = sys.argv[1:] or sorted(p.name for p in IP.iterdir() if list(p.glob("sim*.f")))
     results = [run(n) for n in names]
     sys.exit(0 if all(r for r in results if r is not None) else 1)
 

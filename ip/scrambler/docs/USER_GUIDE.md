@@ -30,3 +30,6 @@ A polynomial term x^(d-j) means tap bit j-1. Examples: 802.11 x^7+x^4+1 -> LMAX 
 
 ## 6. Limitations
 Fixed polynomial per instance; LMAX >= 1. Synthesis results are not yet published.
+
+## 7. descrambler (counterpart)
+`rtl/descrambler.v` is the receive-side counterpart under its own name: `descrambler` has the same parameters as `scrambler` except `MULTIPLICATIVE` replaces `MODE` (1 = self-synchronising descrambler, scrambler MODE 1 on the transmit side; 0 = additive, same TAPS / SEED as the transmitter and `sync` with the first word). Ports are identical. `tb/tb_descrambler.v` (run by `python scripts/run_tests.py scrambler`) round-trips additive and multiplicative streams with random valid gaps; the multiplicative descrambler starts from a deliberately wrong seed and must recover. Breaking the wrapper's mode selection makes it fail.

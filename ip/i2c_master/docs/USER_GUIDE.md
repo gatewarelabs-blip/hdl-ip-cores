@@ -69,3 +69,6 @@ NACK, repeated-start read, writes/reads with the slave stretching SCL, **run-tim
 ## 8. Limitations
 Single master (no arbitration-lost detection); 7-bit addressing handled by the host in the first byte (10-bit works by
 sending two bytes); no SMBus timeout. SCL stretching is detected only while SCL is released high.
+
+## Counterpart
+Counterpart: `i2c_slave` (address match, read / write, clock stretching).

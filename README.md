@@ -19,10 +19,12 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 | [`axis_fifo`](ip/axis_fifo) | AXI4-Stream FIFO | tdata/tlast/tuser, 1 word/clk, run-time depth limit and prog-full |
 | [`uart`](ip/uart) | UART transmitter and receiver | Mid-bit sampling, glitch rejection, run-time baud, data bits, parity and stop bits |
 | [`spi_master`](ip/spi_master) | SPI master | Run-time divider, modes 0-3, word length, bit order |
+| [`spi_slave`](ip/spi_slave) | SPI slave (counterpart of `spi_master`) | Single system clock domain, modes 0-3, 2..32-bit words, bit order, bursts |
 | [`i2c_master`](ip/i2c_master) | I2C master | Repeated start, clock stretching, run-time SCL speed |
+| [`i2c_slave`](ip/i2c_slave) | I2C slave (counterpart of `i2c_master`) | Run-time 7-bit address, read and write, clock stretching |
 | [`axil_regfile`](ip/axil_regfile) | AXI4-Lite register bank | Byte strobes, read-only registers, SLVERR |
 | [`rr_arbiter`](ip/rr_arbiter) | Round-robin arbiter | Loop-free, scalable, run-time enables and policy |
-| [`crc_gen`](ip/crc_gen) **A** | Parallel CRC engine | Compile-time polynomial, 8..N bits per clock. *Advanced: run-time width, polynomial, init, xor-out, reflection* |
+| [`crc_gen`](ip/crc_gen) **A** | Parallel CRC generator and `crc_check` frame checker | Compile-time polynomial, 8..N bits per clock. *Advanced: run-time width, polynomial, init, xor-out, reflection* |
 
 ### SoC and NoC infrastructure
 | IP | What it is | Notes |
@@ -39,8 +41,8 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 |----|-----------|---------------|
 | [`reed_solomon`](ip/reed_solomon) **A** | RS encoder and decoder over GF(2^M) | Compile-time t and block length, 1 symbol/clk, back-to-back blocks, error count and fail flag. *Advanced: run-time t and block length* |
 | [`viterbi`](ip/viterbi) **A** | Convolutional encoder and Viterbi decoder | K=7 (171,133) default, 1 bit/clk, soft decision, erasure inputs for puncturing. *Advanced: run-time generators, constraint length, inversion, decision delay* |
-| [`scrambler`](ip/scrambler) **A** | Scrambler / descrambler / PRBS | Compile-time LFSR, additive and multiplicative modes. *Advanced: run-time polynomial, seed, mode, bit order* |
-| [`interleaver`](ip/interleaver) **A** | Block and convolutional interleaver | Fixed row-column geometry and fixed Forney (B, M). *Advanced: run-time geometry, LTE QPP, table permutations, programmable B and M* |
+| [`scrambler`](ip/scrambler) **A** | Scrambler, `descrambler` and PRBS | Compile-time LFSR, additive and multiplicative modes. *Advanced: run-time polynomial, seed, mode, bit order* |
+| [`interleaver`](ip/interleaver) **A** | Block and convolutional interleaver, with `deinterleaver` and `conv_deinterleaver` | Fixed row-column geometry and fixed Forney (B, M). *Advanced: run-time geometry, LTE QPP, table permutations, programmable B and M* |
 
 ### RF and DSP
 | IP | What it is | Basic edition |
@@ -48,11 +50,15 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 | [`cordic`](ip/cordic) | Pipelined CORDIC | Full-circle phase, 1 result/clk, shift-add only |
 | [`nco_dds`](ip/nco_dds) | NCO / DDS with I/Q output | 32-bit phase, CORDIC based (no ROM, no multipliers) |
 | [`cic_decimator`](ip/cic_decimator) **A** | CIC decimation filter | Fixed ratio, multiplier-free. *Advanced: run-time ratio, rounding, saturation, scaling* |
+| [`cic_interpolator`](ip/cic_interpolator) **A** | CIC interpolation filter (counterpart of `cic_decimator`) | Fixed ratio, multiplier-free. *Advanced: run-time ratio, rounding, saturation, scaling* |
 | [`fir_filter`](ip/fir_filter) **A** | Transposed-form FIR | One DSP slice per tap, constant coefficients. *Advanced: run-time coefficient reload and scaling* |
-| [`fft`](ip/fft) **A** | Streaming radix-2 SDF FFT | Fixed size up to 1024 points, forward, 1 sample/clk. *Advanced: run-time size and inverse transform* |
+| [`fft`](ip/fft) **A** | Streaming radix-2 SDF FFT and `ifft_r2sdf` inverse | Fixed size up to 1024 points, 1 sample/clk. *Advanced: run-time size and inverse transform* |
 | [`ddc`](ip/ddc) **A** | Digital down-converter | NCO + mixer + dual CIC, fixed ratio. *Advanced: run-time ratio, scaling and LO phase* |
+| [`duc`](ip/duc) **A** | Digital up-converter (counterpart of `ddc`) | Dual CIC interpolator + NCO mixer, real output. *Advanced: run-time ratio and scaling, LO phase offset, complex I/Q output* |
 
 Every IP has a user guide in `ip/<name>/docs/USER_GUIDE.md`: parameters, ports, timing, usage, verification and limitations.
+
+**Paired functions are all present.** Transmit and receive halves exist for every pair: `scrambler` / `descrambler`, `interleaver` / `deinterleaver`, `conv_interleaver` / `conv_deinterleaver`, `crc_gen` / `crc_check`, `fft_r2sdf` / `ifft_r2sdf`, `rs_encoder` / `rs_decoder`, `conv_encoder` / `viterbi_decoder`, `uart_tx` / `uart_rx`, `spi_master` / `spi_slave`, `i2c_master` / `i2c_slave`, `cic_decimator` / `cic_interpolator`, `ddc` / `duc`. The advanced editions have the same pairs.
 
 ### On the roadmap
 Advanced editions of the crossbar, DMA and NoC router (pipelining, multiple outstanding transactions, scatter-gather, adaptive routing and QoS), and further interfaces. Roadmap items are not available yet.

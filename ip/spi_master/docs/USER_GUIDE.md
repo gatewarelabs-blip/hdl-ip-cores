@@ -68,3 +68,6 @@ number of chip-select assertions.
 Single data line (no dual/quad), `cfg_div >= 2` (so `sclk <= clk/4`), loopback-verified only (no vendor-model
 slave); `miso` is sampled one clock after the sampling edge (fine up to sclk about `clk/4` with typical pad delays,
 check your timing for faster / longer paths).
+
+## Counterpart
+Counterpart: `spi_slave` (all four modes, bursts, run-time configuration).

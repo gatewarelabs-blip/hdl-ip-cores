@@ -31,3 +31,6 @@ The testbench accepts at most 4 LSB absolute error against a floating-point DFT 
 
 ## 8. Limitations
 Fixed size per instance; forward only; radix-2 only; maximum 1024 points; bit-reversed output. Synthesis results are not yet published.
+
+## ifft_r2sdf (counterpart)
+`rtl/ifft_r2sdf.v` is the inverse transform with the same parameters, ports, bit-reversed output order and 1/N scaling as `fft_r2sdf`. It uses the identity IFFT(x) = swap(FFT(swap(x))) (swap exchanges real and imaginary parts), so it reuses the forward datapath with no extra logic and no extra latency. `tb/tb_ifft.v` (run by `python scripts/run_tests.py fft`) checks N = 2, 16, 64 (with gaps) and 1024 against a floating-point inverse DFT within the same tolerance as the forward test. A non-swapping version was confirmed to fail.

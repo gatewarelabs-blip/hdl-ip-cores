@@ -23,3 +23,6 @@ Branch i delays by i*M (interleaver) or (B-1-i)*M (deinterleaver) symbols; an in
 
 ## 5. Limitations
 Fixed geometry per instance; row-column permutation only (block), no puncturing or bit-level interleaving. Synthesis results are not yet published.
+
+## Counterparts under their own names
+`rtl/deinterleaver.v` (block) and `rtl/conv_deinterleaver.v` (convolutional) are the receive-side modules: same parameters and ports as `interleaver` / `conv_interleaver` with the direction fixed to deinterleave (`DEINT = 1`), without the `DEINT` parameter. `tb/tb_deinterleaver.v` (run by `python scripts/run_tests.py interleaver`) chains interleaver -> deinterleaver (6 x 5, three blocks, random input bubbles; checks data, `out_first` and `out_last`) and conv_interleaver -> conv_deinterleaver (B = 4, M = 3, delay (B-1)*M*B = 36 symbols). Wrappers with the wrong direction were confirmed to fail.
