@@ -1,0 +1,9 @@
+build/
+*.vvp
+*.vcd
+*.wdb
+*.jou
+*.log
+*.str
+.Xil/
+xsim.dir/

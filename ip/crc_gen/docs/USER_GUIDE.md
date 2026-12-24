@@ -1,0 +1,45 @@
+# crc_gen - User Guide (basic edition)
+
+## 1. Overview
+Parallel CRC engine that consumes DW bits per clock. Width, polynomial, initial value, reflection and final XOR are **compile-time parameters**; the bit-serial CRC function is unrolled at elaboration into a plain XOR tree (no tables, no RAM). One instance computes one CRC definition.
+
+The **advanced edition** (commercial) takes width, polynomial, init, xor-out and reflection as run-time inputs so a single instance serves many standards.
+
+## 2. Parameters
+| Name | Default | Meaning |
+|---|---|---|
+| WIDTH | 32 | CRC width in bits |
+| DW | 8 | Bits per clock, a multiple of 8. Byte 0 is `data[7:0]` |
+| POLY | 32'h04C11DB7 | Polynomial, normal (MSB-first) form |
+| INIT | 32'hFFFFFFFF | Initial register value (internal state domain) |
+| REFLECT | 1 | 1 = LSB-first input and reflected output, 0 = MSB-first |
+| XOROUT | 32'hFFFFFFFF | Value XORed onto the output |
+
+## 3. Ports
+| Port | Dir | Description |
+|---|---|---|
+| clk, rst | in | Clock, synchronous active-high reset (loads INIT) |
+| init | in | Reload INIT (start of a frame). Has priority over `valid` |
+| valid | in | `data` is consumed on this clock |
+| data[DW-1:0] | in | Input word |
+| crc[WIDTH-1:0] | out | Register value XOR XOROUT, valid the cycle after the last word |
+
+## 4. Presets (check values for ASCII "123456789", all covered by the testbench)
+| CRC | WIDTH | POLY | INIT | REFLECT | XOROUT | Check |
+|---|---|---|---|---|---|---|
+| CRC-32 (Ethernet) | 32 | 04C11DB7 | FFFFFFFF | 1 | FFFFFFFF | CBF43926 |
+| CRC-16/ARC | 16 | 8005 | 0000 | 1 | 0000 | BB3D |
+| CRC-16/CCITT-FALSE | 16 | 1021 | FFFF | 0 | 0000 | 29B1 |
+| CRC-8 | 8 | 07 | 00 | 0 | 00 | F4 |
+
+## 5. Usage
+1. Pulse `init` (or reset) before each frame.
+2. Present words with `valid` high; gaps are allowed.
+3. Read `crc` one clock after the final word. Append it to the frame (byte order as your protocol requires).
+4. To verify a received frame including its CRC, compare against the residue of your CRC definition.
+
+## 6. Verification
+Self-checking testbench (`tb/tb_crc_gen.v`): the four presets above against their published check values, plus a 32-bit-wide datapath that must equal the byte-wise result and an `init` check. Run: `python scripts/run_tests.py crc_gen`.
+
+## 7. Limitations
+One CRC definition per instance; DW must be a multiple of 8; no partial last word (use a DW = 8 engine for the tail). Synthesis results are not yet published.

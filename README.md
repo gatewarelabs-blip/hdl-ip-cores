@@ -1,0 +1,103 @@
+# Gateware Labs - open-source HDL IP cores
+
+Vendor-neutral Verilog IP cores for FPGA and ASIC: SoC and NoC infrastructure, memory and DMA, error correction, RF and DSP, and common interfaces. Every core has a **self-checking testbench** and a **detailed user guide**. Basic versions are free and open source here (MIT licence). **Advanced versions** - run-time configurability and extended features - are available under a commercial licence from the Gateware Labs website (https://gatewarelabs.com).
+
+[![Simulation](https://github.com/gatewarelabs-blip/hdl-ip-cores/actions/workflows/sim.yml/badge.svg)](https://github.com/gatewarelabs-blip/hdl-ip-cores/actions/workflows/sim.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Support on Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/gatewarelabs)
+
+## What is in this repository
+
+All cores below are the **basic edition**. Cores marked **A** also have an **advanced edition** (not in this repository) with the extra capabilities listed.
+
+### Digital design building blocks
+| IP | What it is | Basic edition |
+|----|-----------|---------------|
+| [`cdc_sync`](ip/cdc_sync) | N-flop synchroniser | `ASYNC_REG`, parameterised width and stages |
+| [`sync_fifo`](ip/sync_fifo) | Single-clock FIFO | BRAM/LUTRAM inference, full depth usable, `level`, run-time depth limit and programmable full/empty thresholds |
+| [`async_fifo`](ip/async_fifo) | Dual-clock (CDC) FIFO | Gray pointers, registered flags |
+| [`axis_fifo`](ip/axis_fifo) | AXI4-Stream FIFO | tdata/tlast/tuser, 1 word/clk, run-time depth limit and prog-full |
+| [`uart`](ip/uart) | UART transmitter and receiver | Mid-bit sampling, glitch rejection, run-time baud, data bits, parity and stop bits |
+| [`spi_master`](ip/spi_master) | SPI master | Run-time divider, modes 0-3, word length, bit order |
+| [`i2c_master`](ip/i2c_master) | I2C master | Repeated start, clock stretching, run-time SCL speed |
+| [`axil_regfile`](ip/axil_regfile) | AXI4-Lite register bank | Byte strobes, read-only registers, SLVERR |
+| [`rr_arbiter`](ip/rr_arbiter) | Round-robin arbiter | Loop-free, scalable, run-time enables and policy |
+| [`crc_gen`](ip/crc_gen) **A** | Parallel CRC engine | Compile-time polynomial, 8..N bits per clock. *Advanced: run-time width, polynomial, init, xor-out, reflection* |
+
+### SoC and NoC infrastructure
+| IP | What it is | Notes |
+|----|-----------|-------|
+| [`axil_apb_bridge`](ip/axil_apb_bridge) | AXI4-Lite to APB4 bridge | One APB slave port, SLVERR mapping, registered APB outputs |
+| [`axil_crossbar`](ip/axil_crossbar) | AXI4-Lite crossbar, NM masters x NS slaves | Address decode, per-slave round-robin, DECERR for unmapped addresses, no latency registers |
+| [`axi_dma`](ip/axi_dma) | Memory-to-memory DMA with an AXI4 master port | INCR bursts that never cross 4 KB, store-and-forward, error reporting |
+| [`sram_ctrl`](ip/sram_ctrl) | Asynchronous SRAM controller | 8/16/32 bit, datasheet-based timing parameters, registered pins |
+| [`dram_ctrl`](ip/dram_ctrl) | SDRAM / DDR-style controller **front end** | Command level only: needs a vendor PHY for real DDR2/3/4. Simulation against a behavioural model only |
+| [`noc_router`](ip/noc_router) | Wormhole mesh NoC router | XY routing, virtual channels, credit-based flow control |
+
+### Forward error correction
+| IP | What it is | Basic edition |
+|----|-----------|---------------|
+| [`reed_solomon`](ip/reed_solomon) **A** | RS encoder and decoder over GF(2^M) | Compile-time t and block length, 1 symbol/clk, back-to-back blocks, error count and fail flag. *Advanced: run-time t and block length* |
+| [`viterbi`](ip/viterbi) **A** | Convolutional encoder and Viterbi decoder | K=7 (171,133) default, 1 bit/clk, soft decision, erasure inputs for puncturing. *Advanced: run-time generators, constraint length, inversion, decision delay* |
+| [`scrambler`](ip/scrambler) **A** | Scrambler / descrambler / PRBS | Compile-time LFSR, additive and multiplicative modes. *Advanced: run-time polynomial, seed, mode, bit order* |
+| [`interleaver`](ip/interleaver) **A** | Block and convolutional interleaver | Fixed row-column geometry and fixed Forney (B, M). *Advanced: run-time geometry, LTE QPP, table permutations, programmable B and M* |
+
+### RF and DSP
+| IP | What it is | Basic edition |
+|----|-----------|---------------|
+| [`cordic`](ip/cordic) | Pipelined CORDIC | Full-circle phase, 1 result/clk, shift-add only |
+| [`nco_dds`](ip/nco_dds) | NCO / DDS with I/Q output | 32-bit phase, CORDIC based (no ROM, no multipliers) |
+| [`cic_decimator`](ip/cic_decimator) **A** | CIC decimation filter | Fixed ratio, multiplier-free. *Advanced: run-time ratio, rounding, saturation, scaling* |
+| [`fir_filter`](ip/fir_filter) **A** | Transposed-form FIR | One DSP slice per tap, constant coefficients. *Advanced: run-time coefficient reload and scaling* |
+| [`fft`](ip/fft) **A** | Streaming radix-2 SDF FFT | Fixed size up to 1024 points, forward, 1 sample/clk. *Advanced: run-time size and inverse transform* |
+| [`ddc`](ip/ddc) **A** | Digital down-converter | NCO + mixer + dual CIC, fixed ratio. *Advanced: run-time ratio, scaling and LO phase* |
+
+Every IP has a user guide in `ip/<name>/docs/USER_GUIDE.md`: parameters, ports, timing, usage, verification and limitations.
+
+### On the roadmap
+Advanced editions of the crossbar, DMA and NoC router (pipelining, multiple outstanding transactions, scatter-gather, adaptive routing and QoS), and further interfaces. Roadmap items are not available yet.
+
+Design rules: no latches, no combinational loops, synchronous resets only where needed, one clock per module unless it is a CDC block, all parameters documented in the file header.
+
+## Quick start
+
+### Simulate (no Vivado needed)
+```powershell
+# needs Icarus Verilog (winget install Icarus.Verilog) and Python 3
+python scripts/run_tests.py            # all IPs
+python scripts/run_tests.py uart crc_gen
+```
+
+### Vivado
+```powershell
+# create a project (sources + testbench) for one IP, optionally run xsim
+vivado -mode batch -source vivado/create_project.tcl -tclargs uart xc7a35tcpg236-1 sim
+
+# out-of-context synthesis + utilisation/timing reports in build/reports/<ip>/
+vivado -mode batch -source vivado/synth_ooc.tcl -tclargs sync_fifo xc7a35tcpg236-1 200
+```
+Default part is the Artix-7 on the Basys 3; pass any installed part as the 2nd argument.
+
+## Repository layout
+```
+ip/<name>/rtl     synthesizable sources
+ip/<name>/docs    USER_GUIDE.md
+ip/<name>/tb      self-checking testbench (prints TEST PASSED / FAILED)
+ip/<name>/sim.f   file list (last entry = testbench)
+ip/<name>/ip.tcl  top module / testbench names for the Vivado scripts
+vivado/           project + synthesis Tcl
+scripts/          run_tests.py, gen_tables.py (CORDIC arctan / FFT twiddle generator)
+```
+
+## Status and honesty note
+All testbenches pass in Icarus Verilog; DSP cores are checked against floating-point reference models, and the SoC cores against protocol-checking behavioural models (the NoC router in whole random-traffic meshes). The Vivado Tcl scripts have **not yet been run**, so no utilisation or timing figures are quoted; run `synth_ooc.tcl` for your target part and tool version. The cores are verified in simulation only and are not certified or silicon-proven; standard-compliance testing is the integrator's responsibility.
+
+## Support this work
+If these cores save you time, please consider supporting further open-source IP development:
+
+[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/gatewarelabs)
+
+**[Support on Ko-fi](https://ko-fi.com/gatewarelabs)** - contributions fund new cores.
+
+## Licence
+Basic editions: MIT - see [LICENSE](LICENSE). Advanced editions are licensed separately.

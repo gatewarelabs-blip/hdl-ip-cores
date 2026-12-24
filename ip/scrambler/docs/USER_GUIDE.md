@@ -1,0 +1,32 @@
+# scrambler - User Guide (basic edition)
+
+## 1. Overview
+LFSR scrambler, descrambler and PRBS generator processing DW bits per clock, with a compile-time polynomial. Supports additive (synchronous) and multiplicative (self-synchronising) operation.
+
+The **advanced edition** (commercial) takes the polynomial, seed, mode and bit order as run-time inputs and adds a bypass mode.
+
+## 2. Parameters
+| Name | Default | Meaning |
+|---|---|---|
+| DW | 8 | Bits per clock |
+| LMAX | 7 | LFSR length in bits |
+| TAPS | 7'h48 | Tap mask: u[n] = XOR of u[n-1-k] for each set bit k |
+| SEED | 7'h7F | Initial state, loaded at reset and when `sync` is high |
+| MODE | 0 | 0 additive, 1 multiplicative scrambler, 2 multiplicative descrambler |
+| MSB_FIRST | 0 | 1 = bit DW-1 is first in time |
+
+A polynomial term x^(d-j) means tap bit j-1. Examples: 802.11 x^7+x^4+1 -> LMAX 7, TAPS 7'h48. x^15+x^14+1 -> 15'h4001 ... PRBS31 x^31+x^28+1 -> 31'h40000004. V.34 x^23+x^18+1 (multiplicative) -> 23'h420000.
+
+## 3. Ports
+`clk`, `rst`, `sync` (with `in_valid`: reload SEED before this word), `in_valid`, `in_data`, `out_valid`, `out_data` (registered, 1 clock latency).
+
+## 4. Usage
+- **Additive**: the same operation scrambles and descrambles. Use identical TAPS and SEED on both sides and pulse `sync` with the first word of each frame.
+- **Multiplicative**: the descrambler recovers after LMAX bits whatever its initial state.
+- **PRBS**: MODE 0 with zero input; the 802.11 PRBS7 sequence has period 127.
+
+## 5. Verification
+`tb/tb_scrambler.v`: seven configurations (various widths, polynomials, bit orders, valid gaps, sync) against an independent bit-serial model; PRBS7 start pattern, period 127 and 64 ones; additive round trip; multiplicative round trip with a wrong descrambler seed. Run: `python scripts/run_tests.py scrambler`.
+
+## 6. Limitations
+Fixed polynomial per instance; LMAX >= 1. Synthesis results are not yet published.

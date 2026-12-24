@@ -1,0 +1,32 @@
+# cic_decimator - User Guide (basic edition)
+
+## 1. Overview
+Multiplier-free CIC (cascaded integrator-comb) decimation filter with N stages, differential delay 1 and a compile-time decimation ratio R. Integrators run at the input rate, combs at the output rate. Typically used after a mixer (see `ddc`) to cut the sample rate cheaply.
+
+The **advanced edition** (commercial) makes R and the output scaling run-time inputs and adds rounding and saturation.
+
+## 2. Parameters
+| Name | Default | Meaning |
+|---|---|---|
+| W | 16 | Input width (signed) |
+| N | 4 | Number of stages |
+| R | 16 | Decimation ratio, >= 2 |
+| OUT_W | 16 | Output width (top OUT_W bits of the internal word) |
+
+Internal width BW = W + N*ceil(log2 R) (Hogenauer growth, wrap-around arithmetic is safe).
+
+## 3. Ports
+`clk`, `rst`, `in_valid` (clock enable), `in_data[W-1:0]`, `out_valid` (one pulse per R valid inputs), `out_data[OUT_W-1:0]`.
+
+## 4. Gain
+DC gain is R^N. The output is the top OUT_W bits of the BW-bit result, so the net gain is R^N / 2^(BW-OUT_W). With R a power of two and OUT_W = W the gain is exactly 1. Otherwise scale downstream. Truncation, no rounding.
+
+## 5. Notes
+- CIC magnitude response has passband droop and aliasing around multiples of fs_out; follow with a compensating FIR (`fir_filter`).
+- Latency: one input-rate register plus N comb stages after each decimation point.
+
+## 6. Verification
+`tb/tb_cic_decimator.v`: R = 2, 3, 5, 8 with N = 3: impulse response compared with the convolution of N boxcars (any decimation phase), random input compared with direct convolution, DC step settles to R^N times the amplitude, random valid gaps. Run: `python scripts/run_tests.py cic_decimator`.
+
+## 7. Limitations
+Fixed ratio per instance; differential delay 1; no output rounding or saturation. Synthesis results are not yet published.

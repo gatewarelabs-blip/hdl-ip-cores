@@ -1,0 +1,51 @@
+# axi_dma - User Guide
+
+## 1. Overview
+Memory-to-memory DMA engine with one AXI4 master port. You give it a source address, a destination address
+and a word count, pulse `start`, and it copies the data in INCR bursts.
+
+## 2. Parameters
+| Name | Default | Description |
+|------|---------|-------------|
+| `AW` | 32 | Address width |
+| `DW` | 32 | Data width. Addresses must be aligned to `DW/8` bytes |
+| `LW` | 16 | Width of the word counter (maximum transfer = 2^LW - 1 words) |
+| `MAXBEATS` | 16 | Maximum beats per burst, 1 to 256 |
+
+## 3. Ports
+Control: `clk`, `rstn` (synchronous, active low), `start` (pulse, ignored while busy), `src_addr`, `dst_addr`,
+`len_words`, `busy`, `done` (one-clock pulse), `err`.
+
+AXI4 master: read address (`araddr`, `arlen`, `arsize`, `arburst`, `arvalid`, `arready`), read data (`rdata`, `rresp`,
+`rlast`, `rvalid`, `rready`), write address (`awaddr`, `awlen`, `awsize`, `awburst`, `awvalid`, `awready`), write data
+(`wdata`, `wstrb`, `wlast`, `wvalid`, `wready`) and write response (`bresp`, `bvalid`, `bready`).
+No AXI IDs are generated: tie `awid/arid` to 0 outside.
+
+## 4. Behaviour
+* The copy is split into INCR bursts of at most `MAXBEATS` beats. A burst never crosses a 4 KB boundary on the source
+  or the destination side (AXI rule), so unaligned-to-4K start addresses give shorter first bursts.
+* **Store and forward:** each chunk is read completely into an internal buffer and then written. Reads and writes
+  do not overlap, so throughput is about half of the bus rate.
+* Burst size is always the full bus width, strobes all ones, one outstanding burst per direction.
+* `busy` is high from `start` until the last write response. `done` pulses once at completion (also for `len_words = 0`).
+* `err` is set when any read or write response is not OKAY. The transfer then stops after the offending burst, and no
+  write data is sent for a chunk whose read failed. `err` clears at the next `start`. A partial copy may already be done.
+
+## 5. Usage
+```verilog
+axi_dma #(.AW(32), .DW(32), .MAXBEATS(16)) u_dma (.clk(clk), .rstn(rstn),
+    .start(go), .src_addr(32'h2000_0000), .dst_addr(32'h3000_0000), .len_words(16'd1024),
+    .busy(busy), .done(done), .err(err), /* AXI master ports ... */);
+```
+Hold `src_addr`, `dst_addr` and `len_words` stable only at the `start` pulse. They are captured then.
+
+## 6. Verification
+`tb/tb_axi_dma.v` uses a 64 KB AXI slave model with random ready and latency. It checks that no burst crosses 4 KB,
+burst length, size and type, `wlast`, alignment, and the copied data, over directed and 40 random copies. It also
+injects read-error and write-error windows and checks the partial copy and that `err` clears on the next transfer.
+Run with `python scripts/run_tests.py axi_dma`. Simulation only (Icarus Verilog); not synthesised.
+
+## 7. Limitations
+* Single descriptor, no scatter-gather, no interrupt, no register interface.
+* Always incrementing addresses, always aligned full-width transfers.
+* Store-and-forward: the buffer holds one burst (`MAXBEATS` words), so a larger `MAXBEATS` uses more memory.

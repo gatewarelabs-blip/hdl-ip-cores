@@ -1,0 +1,43 @@
+# -----------------------------------------------------------------------------
+# Out-of-context synthesis + utilisation / timing reports for one IP.
+#
+#   vivado -mode batch -source vivado/synth_ooc.tcl -tclargs <ip> [part] [clk_MHz]
+#   e.g.   vivado -mode batch -source vivado/synth_ooc.tcl -tclargs sync_fifo xc7a35tcpg236-1 200
+#
+# Reports land in build/reports/<ip>/ . Override generics by editing the
+# `generics` list below (or pass a -generic list to synth_design).
+# -----------------------------------------------------------------------------
+set ip   [lindex $argv 0]
+set part [expr {[llength $argv] > 1 ? [lindex $argv 1] : "xc7a35tcpg236-1"}]
+set mhz  [expr {[llength $argv] > 2 ? [lindex $argv 2] : 200}]
+
+set root  [file normalize [file join [file dirname [info script]] ..]]
+set ipdir [file join $root ip $ip]
+source [file join $ipdir ip.tcl]
+set rpt [file join $root build reports $ip]
+file mkdir $rpt
+
+# RTL only (skip testbenches)
+if {[file exists [file join $ipdir sim.f]]} {
+    set fh [open [file join $ipdir sim.f]]
+    foreach line [split [read $fh] "\n"] {
+        set line [string trim $line]
+        if {$line eq "" || [string match "tb/*" $line]} continue
+        read_verilog [file normalize [file join $ipdir $line]]
+    }
+    close $fh
+} else {
+    foreach f [glob [file join $ipdir rtl *.v]] { read_verilog $f }
+}
+
+set generics {}
+synth_design -top $IP_TOP -part $part -mode out_of_context {*}[expr {[llength $generics] ? [list -generic {*}$generics] : {}}]
+
+# one clock constraint on every clock-like port
+set period [expr {1000.0 / $mhz}]
+foreach p [get_ports -quiet {clk aclk wclk rclk}] {
+    create_clock -name [get_property NAME $p] -period $period $p
+}
+report_utilization    -file [file join $rpt utilization.rpt]
+report_timing_summary -file [file join $rpt timing.rpt] -max_paths 5
+puts "Reports written to $rpt"
