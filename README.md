@@ -37,6 +37,8 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 | [`i2c_slave`](ip/i2c_slave) | I2C slave (counterpart of `i2c_master`) | Run-time 7-bit address, read and write, clock stretching |
 | [`axil_regfile`](ip/axil_regfile) | AXI4-Lite register bank | Byte strobes, read-only registers, SLVERR |
 | [`rr_arbiter`](ip/rr_arbiter) | Round-robin arbiter | Loop-free, scalable, run-time enables and policy |
+| [`gpio`](ip/gpio) | GPIO with interrupts (AXI4-Lite) | Per-pin direction, edge interrupts, set/clear/toggle, edge recorder with clock counts |
+| [`pwm`](ip/pwm) | Multi-channel PWM (AXI4-Lite) | Edge or centre aligned, glitch-free updates, 4-bit fractional duty |
 | [`crc_gen`](ip/crc_gen) **A** | Parallel CRC generator and `crc_check` frame checker | Compile-time polynomial, 8..N bits per clock. *Advanced: run-time width, polynomial, init, xor-out, reflection* |
 
 ### SoC and NoC infrastructure
@@ -48,6 +50,8 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 | [`sram_ctrl`](ip/sram_ctrl) | Asynchronous SRAM controller | 8/16/32 bit, datasheet-based timing parameters, registered pins |
 | [`dram_ctrl`](ip/dram_ctrl) | SDRAM / DDR-style controller **front end** | Command level only: needs a vendor PHY for real DDR2/3/4. Simulation against a behavioural model only |
 | [`noc_router`](ip/noc_router) | Wormhole mesh NoC router | XY routing, virtual channels, credit-based flow control |
+| [`noc_fabric`](ip/noc_fabric) | W x H mesh NoC with priority classes | Virtual channels per class, strict priority with a starvation limit |
+| [`pcie_endpoint`](ip/pcie_endpoint) | PCI Express transaction-layer target | TLPs to AXI4-Lite. **Not a PCIe controller**: needs a hard block or soft controller for PHY, data link and configuration. No compliance or hardware testing |
 
 ### Forward error correction
 | IP | What it is | Basic edition |
@@ -113,7 +117,7 @@ scripts/          run_tests.py, gen_tables.py (CORDIC arctan / FFT twiddle gener
 ```
 
 ## Status and honesty note
-All testbenches pass in Icarus Verilog; DSP cores are checked against floating-point reference models, and the SoC cores against protocol-checking behavioural models (the NoC router in whole random-traffic meshes). Post-route Vivado 2026.2 results for every core are in [docs/PERFORMANCE.md](docs/PERFORMANCE.md) (Artix UltraScale+ `xcau10p`, 300 MHz constraint, default parameters); they are indicative, not sign-off numbers. The cores are verified in simulation (and timing-checked in Vivado) but are not certified or silicon-proven; standard-compliance testing is the integrator's responsibility.
+All testbenches pass in Icarus Verilog; DSP cores are checked against floating-point reference models, and the SoC cores against protocol-checking behavioural models (the NoC router in whole random-traffic meshes). Post-route Vivado 2026.2 results are in [docs/PERFORMANCE.md](docs/PERFORMANCE.md) (Artix UltraScale+ `xcau10p`, 300 MHz constraint, default parameters); `gpio`, `pwm`, `noc_fabric` and `pcie_endpoint` give theirs in their user guides; they are indicative, not sign-off numbers. The cores are verified in simulation (and timing-checked in Vivado) but are not certified or silicon-proven; standard-compliance testing is the integrator's responsibility.
 
 ## Support this work
 If these cores save you time, please consider supporting further open-source IP development:

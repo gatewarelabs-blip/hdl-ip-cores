@@ -85,7 +85,7 @@ Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e 
 
 | LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
 |---:|---:|---:|---:|---:|---:|
-| 59 | 76 | 0 | 0 | +1.775 | 642 MHz |
+| 59 | 76 | 0 | 0 | +1.829 | 665 MHz |
 
 Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
 
