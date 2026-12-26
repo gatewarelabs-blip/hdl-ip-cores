@@ -6,6 +6,19 @@ Vendor-neutral Verilog IP cores for FPGA and ASIC: SoC and NoC infrastructure, m
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Support on Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/gatewarelabs)
 
+![Cloning the repository and running four testbenches](docs/demo.svg)
+
+## Try it now
+You need Git, Python 3 and the free [Icarus Verilog](https://bleyer.org/icarus/) simulator on your PATH. No Vivado, no board.
+
+```
+git clone https://github.com/gatewarelabs-blip/hdl-ip-cores.git
+cd hdl-ip-cores
+python scripts/run_tests.py uart crc_gen sync_fifo viterbi
+```
+
+Each core prints `PASS` when its self-checking testbench succeeds. These four took 23 seconds to simulate on our test PC. If they run for you, a star helps others find the project.
+
 ## What is in this repository
 
 All cores below are the **basic edition**. Cores marked **A** also have an **advanced edition** (not in this repository) with the extra capabilities listed.

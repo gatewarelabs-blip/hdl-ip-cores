@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="300" viewBox="0 0 1040 300" role="img" aria-label="Terminal replay: cloning the repository and four cores passing their tests">
+<style>text{font:12.5px Consolas,Menlo,monospace;fill:#e6edf3}
+@keyframes k0{0%,2.86%{opacity:0}4.36%,96%{opacity:1}100%{opacity:0}}.l0{animation:k0 14.0s linear infinite}
+@keyframes k1{0%,11.43%{opacity:0}12.93%,96%{opacity:1}100%{opacity:0}}.l1{animation:k1 14.0s linear infinite}
+@keyframes k2{0%,20.00%{opacity:0}21.50%,96%{opacity:1}100%{opacity:0}}.l2{animation:k2 14.0s linear infinite}
+@keyframes k3{0%,32.86%{opacity:0}34.36%,96%{opacity:1}100%{opacity:0}}.l3{animation:k3 14.0s linear infinite}
+@keyframes k4{0%,39.29%{opacity:0}40.79%,96%{opacity:1}100%{opacity:0}}.l4{animation:k4 14.0s linear infinite}
+@keyframes k5{0%,45.71%{opacity:0}47.21%,96%{opacity:1}100%{opacity:0}}.l5{animation:k5 14.0s linear infinite}
+@keyframes k6{0%,52.14%{opacity:0}53.64%,96%{opacity:1}100%{opacity:0}}.l6{animation:k6 14.0s linear infinite}
+@keyframes k7{0%,58.57%{opacity:0}60.07%,96%{opacity:1}100%{opacity:0}}.l7{animation:k7 14.0s linear infinite}
+@media (prefers-reduced-motion:reduce){text{animation:none!important;opacity:1}}</style>
+<rect width="1040" height="300" rx="10" fill="#0b1220"/>
+<circle cx="22" cy="22" r="6" fill="#ff5f57"/><circle cx="42" cy="22" r="6" fill="#febc2e"/><circle cx="62" cy="22" r="6" fill="#28c840"/>
+<text x="84" y="27" style="fill:#7d8fa6">Gateware Labs - simulate with Icarus Verilog, no Vivado or board needed</text>
+<text class="l0" x="20" y="66" xml:space="preserve"><tspan fill="#5ad1ff">$ </tspan>git clone https://github.com/gatewarelabs-blip/hdl-ip-cores.git</text>
+<text class="l1" x="20" y="89" xml:space="preserve"><tspan fill="#5ad1ff">$ </tspan>cd hdl-ip-cores</text>
+<text class="l2" x="20" y="112" xml:space="preserve"><tspan fill="#5ad1ff">$ </tspan>python scripts/run_tests.py uart crc_gen sync_fifo viterbi</text>
+<text class="l3" x="20" y="143" xml:space="preserve"><tspan fill="#46d98a" font-weight="bold">PASS  </tspan><tspan fill="#ffffff">uart          </tspan> <tspan fill="#9fb3c8">TEST PASSED (uart, 5 run-time configs x 150 frames)</tspan></text>
+<text class="l4" x="20" y="166" xml:space="preserve"><tspan fill="#46d98a" font-weight="bold">PASS  </tspan><tspan fill="#ffffff">crc_gen       </tspan> <tspan fill="#9fb3c8">TEST PASSED (crc_gen)</tspan></text>
+<text class="l5" x="20" y="189" xml:space="preserve"><tspan fill="#46d98a" font-weight="bold">PASS  </tspan><tspan fill="#ffffff">crc_gen       </tspan> <tspan fill="#9fb3c8">TEST PASSED (crc_check: CRC-32 8/32-bit, CRC-16 CCITT, CRC-16 ARC 16-bit; good + corrupted frames)</tspan></text>
+<text class="l6" x="20" y="212" xml:space="preserve"><tspan fill="#46d98a" font-weight="bold">PASS  </tspan><tspan fill="#ffffff">sync_fifo     </tspan> <tspan fill="#9fb3c8">TEST PASSED (sync_fifo, 5908 words)</tspan></text>
+<text class="l7" x="20" y="235" xml:space="preserve"><tspan fill="#46d98a" font-weight="bold">PASS  </tspan><tspan fill="#ffffff">viterbi       </tspan> <tspan fill="#9fb3c8">TEST PASSED (viterbi K=7 r=1/2, 3/4 punctured)</tspan></text>
+</svg>
