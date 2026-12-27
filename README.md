@@ -68,6 +68,7 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 | [`viterbi`](ip/viterbi) **A** | Convolutional encoder and Viterbi decoder | K=7 (171,133) default, 1 bit/clk, soft decision, erasure inputs for puncturing. *Advanced: run-time generators, constraint length, inversion, decision delay* |
 | [`scrambler`](ip/scrambler) **A** | Scrambler, `descrambler` and PRBS | Compile-time LFSR, additive and multiplicative modes. *Advanced: run-time polynomial, seed, mode, bit order* |
 | [`interleaver`](ip/interleaver) **A** | Block and convolutional interleaver, with `deinterleaver` and `conv_deinterleaver` | Fixed row-column geometry and fixed Forney (B, M). *Advanced: run-time geometry, LTE QPP, table permutations, programmable B and M* |
+| [`ldpc`](ip/ldpc) **A** | LDPC encoder and decoder | Our own (432,216) code, not a standard one; layered min-sum, serial. Patents may apply to layered decoding. *Advanced: parity-check matrix loaded at run time, parallel checks, custom quasi-cyclic and DVB-S2 style codes (standard tables not included)* |
 | [`bch`](ip/bch) **A** | BCH encoder and decoder | Corrects 1 or 2 bit errors per block, bit serial, default BCH(63,51). *Advanced: run-time codes up to 12 errors, several bits per clock, DVB-S2/S2X/T2 outer codes* |
 
 ### RF and DSP
@@ -91,7 +92,7 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 
 Every IP has a user guide in `ip/<name>/docs/USER_GUIDE.md`: parameters, ports, timing, usage, verification and limitations.
 
-**Paired functions are all present.** Transmit and receive halves exist for every pair: `scrambler` / `descrambler`, `interleaver` / `deinterleaver`, `conv_interleaver` / `conv_deinterleaver`, `crc_gen` / `crc_check`, `fft_r2sdf` / `ifft_r2sdf`, `rs_encoder` / `rs_decoder`, `conv_encoder` / `viterbi_decoder`, `uart_tx` / `uart_rx`, `spi_master` / `spi_slave`, `i2c_master` / `i2c_slave`, `cic_decimator` / `cic_interpolator`, `ddc` / `duc`, `aes_encrypt` / `aes_decrypt`, `bch_encoder` / `bch_decoder`, `eth_mac_tx` / `eth_mac_rx`, `udp_ip_tx` / `udp_ip_rx`. The advanced editions have the same pairs.
+**Paired functions are all present.** Transmit and receive halves exist for every pair: `scrambler` / `descrambler`, `interleaver` / `deinterleaver`, `conv_interleaver` / `conv_deinterleaver`, `crc_gen` / `crc_check`, `fft_r2sdf` / `ifft_r2sdf`, `rs_encoder` / `rs_decoder`, `conv_encoder` / `viterbi_decoder`, `uart_tx` / `uart_rx`, `spi_master` / `spi_slave`, `i2c_master` / `i2c_slave`, `cic_decimator` / `cic_interpolator`, `ddc` / `duc`, `aes_encrypt` / `aes_decrypt`, `bch_encoder` / `bch_decoder`, `ldpc_encoder` / `ldpc_decoder`, `eth_mac_tx` / `eth_mac_rx`, `udp_ip_tx` / `udp_ip_rx`. The advanced editions have the same pairs.
 
 ### On the roadmap
 Advanced editions of the crossbar, DMA and NoC router (pipelining, multiple outstanding transactions, scatter-gather, adaptive routing and QoS), and further interfaces. Roadmap items are not available yet.
