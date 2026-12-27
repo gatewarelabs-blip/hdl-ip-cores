@@ -1,6 +1,6 @@
 # Gateware Labs - open-source HDL IP cores
 
-Vendor-neutral Verilog IP cores for FPGA and ASIC: SoC and NoC infrastructure, memory and DMA, error correction, RF and DSP, and common interfaces. Every core has a **self-checking testbench** and a **detailed user guide**. Basic versions are free and open source here (MIT licence). **Advanced versions** - run-time configurability and extended features - are available under a commercial licence from the Gateware Labs website (https://gatewarelabs.com).
+Vendor-neutral Verilog IP cores for FPGA and ASIC: SoC and NoC infrastructure, memory and DMA, error correction, RF and DSP, processors, security and common interfaces. Every core has a **self-checking testbench** and a **detailed user guide**. Basic versions are free and open source here (MIT licence). **Advanced versions** - run-time configurability and extended features - are available under a commercial licence from the Gateware Labs website (https://gatewarelabs.com).
 
 [![Simulation](https://github.com/gatewarelabs-blip/hdl-ip-cores/actions/workflows/sim.yml/badge.svg)](https://github.com/gatewarelabs-blip/hdl-ip-cores/actions/workflows/sim.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -40,6 +40,10 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 | [`gpio`](ip/gpio) | GPIO with interrupts (AXI4-Lite) | Per-pin direction, edge interrupts, set/clear/toggle, edge recorder with clock counts |
 | [`pwm`](ip/pwm) | Multi-channel PWM (AXI4-Lite) | Edge or centre aligned, glitch-free updates, 4-bit fractional duty |
 | [`crc_gen`](ip/crc_gen) **A** | Parallel CRC generator and `crc_check` frame checker | Compile-time polynomial, 8..N bits per clock. *Advanced: run-time width, polynomial, init, xor-out, reflection* |
+| [`eth_mac`](ip/eth_mac) **A** | 10/100/1000 Ethernet MAC | Full duplex, GMII or MII, AXI4-Stream, preamble, padding and FCS. No hardware testing. *Advanced: run-time address and VLAN filtering, jumbo frames, PAUSE, statistics, RGMII top* |
+| [`udp_ip`](ip/udp_ip) **A** | UDP/IPv4 stack in logic | ARP, ping, UDP send and receive with no processor. IPv4 only; does not check received UDP checksums. No hardware testing. *Advanced: 8-entry ARP table, gateway routing, checksums in both directions, jumbo payloads, one multicast group* |
+| [`usb_device`](ip/usb_device) **A** | USB full-speed device | Enumeration, one bulk OUT and one bulk IN endpoint. Simulation only, no USB-IF compliance testing. *Advanced: high speed over UTMI+ or ULPI, bulk, interrupt and isochronous endpoints, run-time descriptors* |
+| [`vga_timing`](ip/vga_timing) | VGA sync and test-pattern generator | Sync, data enable, pixel coordinates and colour bars; fixed timing. VGA only |
 
 ### SoC and NoC infrastructure
 | IP | What it is | Notes |
@@ -52,6 +56,10 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 | [`noc_router`](ip/noc_router) | Wormhole mesh NoC router | XY routing, virtual channels, credit-based flow control |
 | [`noc_fabric`](ip/noc_fabric) | W x H mesh NoC with priority classes | Virtual channels per class, strict priority with a starvation limit |
 | [`pcie_endpoint`](ip/pcie_endpoint) | PCI Express transaction-layer target | TLPs to AXI4-Lite. **Not a PCIe controller**: needs a hard block or soft controller for PHY, data link and configuration. No compliance or hardware testing |
+| [`d2d_bridge`](ip/d2d_bridge) **A** | AXI4-Lite chip-to-chip bridge | Own source-synchronous link protocol with CRC-32, no retry. No hardware testing. *Advanced: AXI4 bursts, replay, credit flow control, bad-lane avoidance, link recovery without reset* |
+| [`intc`](ip/intc) | Interrupt controller (AXI4-Lite) | Up to 32 level or edge sources, masking, software set, fixed priority |
+| [`timer`](ip/timer) | Timer (AXI4-Lite) | 32-bit, prescaler, periodic or one-shot match, input capture |
+| [`watchdog`](ip/watchdog) | Window watchdog (AXI4-Lite) | Keyed kick, optional window, cannot be disabled once enabled, reset cause kept. Not a safety product |
 
 ### Forward error correction
 | IP | What it is | Basic edition |
@@ -60,6 +68,7 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 | [`viterbi`](ip/viterbi) **A** | Convolutional encoder and Viterbi decoder | K=7 (171,133) default, 1 bit/clk, soft decision, erasure inputs for puncturing. *Advanced: run-time generators, constraint length, inversion, decision delay* |
 | [`scrambler`](ip/scrambler) **A** | Scrambler, `descrambler` and PRBS | Compile-time LFSR, additive and multiplicative modes. *Advanced: run-time polynomial, seed, mode, bit order* |
 | [`interleaver`](ip/interleaver) **A** | Block and convolutional interleaver, with `deinterleaver` and `conv_deinterleaver` | Fixed row-column geometry and fixed Forney (B, M). *Advanced: run-time geometry, LTE QPP, table permutations, programmable B and M* |
+| [`bch`](ip/bch) **A** | BCH encoder and decoder | Corrects 1 or 2 bit errors per block, bit serial, default BCH(63,51). *Advanced: run-time codes up to 12 errors, several bits per clock, DVB-S2/S2X/T2 outer codes* |
 
 ### RF and DSP
 | IP | What it is | Basic edition |
@@ -73,9 +82,16 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 | [`ddc`](ip/ddc) **A** | Digital down-converter | NCO + mixer + dual CIC, fixed ratio. *Advanced: run-time ratio, scaling and LO phase* |
 | [`duc`](ip/duc) **A** | Digital up-converter (counterpart of `ddc`) | Dual CIC interpolator + NCO mixer, real output. *Advanced: run-time ratio and scaling, LO phase offset, complex I/Q output* |
 
+### Processors, compute and security
+| IP | What it is | Basic edition |
+|----|-----------|---------------|
+| [`riscv_rv32i`](ip/riscv_rv32i) **A** | RISC-V RV32I processor with RAM | Small multi-cycle core for learning; no interrupts or debug. Official architecture tests not run. *Advanced: 5-stage pipeline with multiply and divide, machine-mode CSRs, precise exceptions and interrupts* |
+| [`matmul`](ip/matmul) **A** | Systolic matrix multiply engine | N x N INT8 array over AXI-Stream with exact INT32 results. *Advanced: run-time matrix sizes with tiling, INT8, BF16 and FP8 formats* |
+| [`aes`](ip/aes) **A** | AES-128 encryption and decryption | FIPS 197 block cipher, one round per clock. Not side-channel hardened, not FIPS 140 validated; export rules may apply. *Advanced: 128/192/256-bit keys, ECB, CTR and GCM* |
+
 Every IP has a user guide in `ip/<name>/docs/USER_GUIDE.md`: parameters, ports, timing, usage, verification and limitations.
 
-**Paired functions are all present.** Transmit and receive halves exist for every pair: `scrambler` / `descrambler`, `interleaver` / `deinterleaver`, `conv_interleaver` / `conv_deinterleaver`, `crc_gen` / `crc_check`, `fft_r2sdf` / `ifft_r2sdf`, `rs_encoder` / `rs_decoder`, `conv_encoder` / `viterbi_decoder`, `uart_tx` / `uart_rx`, `spi_master` / `spi_slave`, `i2c_master` / `i2c_slave`, `cic_decimator` / `cic_interpolator`, `ddc` / `duc`. The advanced editions have the same pairs.
+**Paired functions are all present.** Transmit and receive halves exist for every pair: `scrambler` / `descrambler`, `interleaver` / `deinterleaver`, `conv_interleaver` / `conv_deinterleaver`, `crc_gen` / `crc_check`, `fft_r2sdf` / `ifft_r2sdf`, `rs_encoder` / `rs_decoder`, `conv_encoder` / `viterbi_decoder`, `uart_tx` / `uart_rx`, `spi_master` / `spi_slave`, `i2c_master` / `i2c_slave`, `cic_decimator` / `cic_interpolator`, `ddc` / `duc`, `aes_encrypt` / `aes_decrypt`, `bch_encoder` / `bch_decoder`, `eth_mac_tx` / `eth_mac_rx`, `udp_ip_tx` / `udp_ip_rx`. The advanced editions have the same pairs.
 
 ### On the roadmap
 Advanced editions of the crossbar, DMA and NoC router (pipelining, multiple outstanding transactions, scatter-gather, adaptive routing and QoS), and further interfaces. Roadmap items are not available yet.

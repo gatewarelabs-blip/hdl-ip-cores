@@ -44,3 +44,24 @@ running counter; disable and enable to restart it.
 `tb/tb_pwm.v` measures the high time of all four channels over three periods for 24 random settings (both alignments, three prescaler values, random polarity, 0 % and 100 %), and checks that a duty change during operation produces only old or new pulse widths.
 
 Run `python scripts/run_tests.py pwm`, and `python scripts/run_tests.py --target ASIC pwm` for the ASIC setting.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of pwm](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 239 | 276 | 0 | 0 | +1.037 | 435 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of pwm](fig_waveform.svg)
+
+<!-- perf:end -->

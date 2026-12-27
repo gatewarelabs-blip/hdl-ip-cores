@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 334" width="920" height="334" font-family="Consolas,Menlo,monospace" font-size="12">
+<rect width="100%" height="100%" fill="#0b1220"/>
+<text x="12" y="20" fill="#e6edf7" font-size="13" font-weight="bold">d2d_bridge: simulated waveform from the testbench (Icarus Verilog)</text>
+<line x1="399.8" y1="28" x2="399.8" y2="312" stroke="#1d2a44" stroke-width="1"/>
+<text x="399.8" y="326" fill="#6f84a8" text-anchor="middle" font-size="10">2400 ns</text>
+<line x1="609.6" y1="28" x2="609.6" y2="312" stroke="#1d2a44" stroke-width="1"/>
+<text x="609.6" y="326" fill="#6f84a8" text-anchor="middle" font-size="10">2450 ns</text>
+<line x1="819.4" y1="28" x2="819.4" y2="312" stroke="#1d2a44" stroke-width="1"/>
+<text x="819.4" y="326" fill="#6f84a8" text-anchor="middle" font-size="10">2500 ns</text>
+<text x="182" y="53.0" fill="#9db4d8" text-anchor="end">ba_rclk</text>
+<path d="M190.0 59.0 L197.1 59.0 L197.1 39.0 L207.0 39.0 L207.0 59.0 L216.9 59.0 L216.9 39.0 L226.7 39.0 L226.7 59.0 L236.6 59.0 L236.6 39.0 L246.4 39.0 L246.4 59.0 L256.3 59.0 L256.3 39.0 L266.2 39.0 L266.2 59.0 L276.0 59.0 L276.0 39.0 L285.9 39.0 L285.9 59.0 L295.7 59.0 L295.7 39.0 L305.6 39.0 L305.6 59.0 L315.5 59.0 L315.5 39.0 L325.3 39.0 L325.3 59.0 L335.2 59.0 L335.2 39.0 L345.1 39.0 L345.1 59.0 L354.9 59.0 L354.9 39.0 L364.8 39.0 L364.8 59.0 L374.6 59.0 L374.6 39.0 L384.5 39.0 L384.5 59.0 L394.4 59.0 L394.4 39.0 L404.2 39.0 L404.2 59.0 L414.1 59.0 L414.1 39.0 L423.9 39.0 L423.9 59.0 L433.8 59.0 L433.8 39.0 L443.7 39.0 L443.7 59.0 L453.5 59.0 L453.5 39.0 L463.4 39.0 L463.4 59.0 L473.2 59.0 L473.2 39.0 L483.1 39.0 L483.1 59.0 L493.0 59.0 L493.0 39.0 L502.8 39.0 L502.8 59.0 L512.7 59.0 L512.7 39.0 L522.6 39.0 L522.6 59.0 L532.4 59.0 L532.4 39.0 L542.3 39.0 L542.3 59.0 L552.1 59.0 L552.1 39.0 L562.0 39.0 L562.0 59.0 L571.9 59.0 L571.9 39.0 L581.7 39.0 L581.7 59.0 L591.6 59.0 L591.6 39.0 L601.4 39.0 L601.4 59.0 L611.3 59.0 L611.3 39.0 L621.2 39.0 L621.2 59.0 L631.0 59.0 L631.0 39.0 L640.9 39.0 L640.9 59.0 L650.7 59.0 L650.7 39.0 L660.6 39.0 L660.6 59.0 L670.5 59.0 L670.5 39.0 L680.3 39.0 L680.3 59.0 L690.2 59.0 L690.2 39.0 L700.1 39.0 L700.1 59.0 L709.9 59.0 L709.9 39.0 L719.8 39.0 L719.8 59.0 L729.6 59.0 L729.6 39.0 L739.5 39.0 L739.5 59.0 L749.4 59.0 L749.4 39.0 L759.2 39.0 L759.2 59.0 L769.1 59.0 L769.1 39.0 L778.9 39.0 L778.9 59.0 L788.8 59.0 L788.8 39.0 L798.7 39.0 L798.7 59.0 L808.5 59.0 L808.5 39.0 L818.4 39.0 L818.4 59.0 L828.2 59.0 L828.2 39.0 L838.1 39.0 L838.1 59.0 L848.0 59.0 L848.0 39.0 L857.8 39.0 L857.8 59.0 L867.7 59.0 L867.7 39.0 L877.6 39.0 L877.6 59.0 L887.4 59.0 L887.4 39.0 L897.3 39.0 L897.3 59.0 L900.0 59.0" fill="none" stroke="#7a8bad" stroke-width="1.6"/>
+<text x="182" y="83.0" fill="#9db4d8" text-anchor="end">s_awready_a</text>
+<path d="M190.0 89.0 L242.0 89.0 L242.0 69.0 L249.0 69.0 L249.0 89.0 L900.0 89.0" fill="none" stroke="#4ad6c0" stroke-width="1.6"/>
+<text x="182" y="113.0" fill="#9db4d8" text-anchor="end">s_awready_b</text>
+<path d="M190.0 119.0 L268.9 119.0 L268.9 99.0 L278.8 99.0 L278.8 119.0 L900.0 119.0" fill="none" stroke="#4ad6c0" stroke-width="1.6"/>
+<text x="182" y="143.0" fill="#9db4d8" text-anchor="end">s_bvalid_a</text>
+<path d="M190.0 149.0 L738.3 149.0 L738.3 129.0 L752.3 129.0 L752.3 149.0 L900.0 149.0" fill="none" stroke="#4ad6c0" stroke-width="1.6"/>
+<text x="182" y="173.0" fill="#9db4d8" text-anchor="end">s_bvalid_b</text>
+<path d="M190.0 179.0 L752.1 179.0 L752.1 159.0 L771.8 159.0 L771.8 179.0 L900.0 179.0" fill="none" stroke="#4ad6c0" stroke-width="1.6"/>
+<text x="182" y="203.0" fill="#9db4d8" text-anchor="end">s_rvalid_a</text>
+<path d="M190.0 209.0 L207.0 209.0 L207.0 189.0 L221.0 189.0 L221.0 209.0 L900.0 209.0" fill="none" stroke="#4ad6c0" stroke-width="1.6"/>
+<text x="182" y="233.0" fill="#9db4d8" text-anchor="end">s_rvalid_b</text>
+<path d="M190.0 239.0 L219.6 239.0 L219.6 219.0 L239.3 219.0 L239.3 239.0 L900.0 239.0" fill="none" stroke="#4ad6c0" stroke-width="1.6"/>
+<text x="182" y="263.0" fill="#9db4d8" text-anchor="end">s_wready_a</text>
+<path d="M190.0 269.0 L242.0 269.0 L242.0 249.0 L249.0 249.0 L249.0 269.0 L900.0 269.0" fill="none" stroke="#4ad6c0" stroke-width="1.6"/>
+<text x="182" y="293.0" fill="#9db4d8" text-anchor="end">s_wready_b</text>
+<path d="M190.0 299.0 L268.9 299.0 L268.9 279.0 L278.8 279.0 L278.8 299.0 L900.0 299.0" fill="none" stroke="#4ad6c0" stroke-width="1.6"/>
+</svg>

@@ -67,3 +67,24 @@ No debouncing (a mechanical button can record several edges), no pull-up control
 `tb/tb_gpio.v` checks reset values, direction, byte strobes, 60 random SET / CLR / TOGGLE / write operations against a model, input synchronising, rising and falling edge selection, interrupt clearing and unmapped accesses.
 
 Run `python scripts/run_tests.py gpio`, and `python scripts/run_tests.py --target ASIC gpio` for the ASIC setting.
+
+<!-- perf:begin -->
+## Performance
+
+Measured with Vivado 2026.2, out-of-context, post-route, on xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), default parameters, 300 MHz constraint.
+
+![Performance of gpio](fig_performance.svg)
+
+| LUT | FF | DSP | BRAM | WNS (ns) | Est. Fmax |
+|---:|---:|---:|---:|---:|---:|
+| 218 | 208 | 0 | 0 | +1.535 | 556 MHz |
+
+Timing is **met** at 300 MHz. Numbers change with the parameters, the part and the tool version; re-run `vivado/synth_ooc.tcl` for your configuration.
+
+### Simulated waveform
+
+Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
+
+![Waveform of gpio](fig_waveform.svg)
+
+<!-- perf:end -->

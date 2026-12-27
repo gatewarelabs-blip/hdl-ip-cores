@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 670" width="820" height="670" font-family="Segoe UI,Arial,sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 970" width="820" height="970" font-family="Segoe UI,Arial,sans-serif" font-size="12">
 <rect width="100%" height="100%" rx="10" fill="#0b1220"/>
 <text x="20" y="26" fill="#e6edf7" font-size="15" font-weight="bold">Estimated Fmax of every core (basic edition), post-route</text>
 <text x="20" y="44" fill="#7f93b5" font-size="11">xcau10p-ffvb676-2-e (Artix UltraScale+, speed grade -2), constraint 300 MHz, default parameters; bars capped at 800 MHz</text>
@@ -26,72 +26,117 @@
 <text x="132" y="213" fill="#9db4d8" text-anchor="end">async_fifo</text>
 <rect x="140" y="203" width="620.0" height="13" rx="3" fill="#4ad6c0"/>
 <text x="766.0" y="213" fill="#e6edf7" font-size="11">&gt;800</text>
-<text x="132" y="233" fill="#9db4d8" text-anchor="end">cordic</text>
-<rect x="140" y="223" width="616.4" height="13" rx="3" fill="#4ad6c0"/>
-<text x="762.4" y="233" fill="#e6edf7" font-size="11">795</text>
-<text x="132" y="253" fill="#9db4d8" text-anchor="end">cic_interpolator</text>
-<rect x="140" y="243" width="593.3" height="13" rx="3" fill="#4ad6c0"/>
-<text x="739.3" y="253" fill="#e6edf7" font-size="11">766</text>
-<text x="132" y="273" fill="#9db4d8" text-anchor="end">nco_dds</text>
-<rect x="140" y="263" width="575.2" height="13" rx="3" fill="#4ad6c0"/>
-<text x="721.2" y="273" fill="#e6edf7" font-size="11">742</text>
-<text x="132" y="293" fill="#9db4d8" text-anchor="end">i2c_slave</text>
-<rect x="140" y="283" width="566.8" height="13" rx="3" fill="#4ad6c0"/>
-<text x="712.8" y="293" fill="#e6edf7" font-size="11">731</text>
-<text x="132" y="313" fill="#9db4d8" text-anchor="end">sram_ctrl</text>
-<rect x="140" y="303" width="542.2" height="13" rx="3" fill="#4ad6c0"/>
-<text x="688.2" y="313" fill="#e6edf7" font-size="11">700</text>
-<text x="132" y="333" fill="#9db4d8" text-anchor="end">i2c_master</text>
-<rect x="140" y="323" width="515.2" height="13" rx="3" fill="#4ad6c0"/>
-<text x="661.2" y="333" fill="#e6edf7" font-size="11">665</text>
-<text x="132" y="353" fill="#9db4d8" text-anchor="end">uart</text>
-<rect x="140" y="343" width="500.9" height="13" rx="3" fill="#4ad6c0"/>
-<text x="646.9" y="353" fill="#e6edf7" font-size="11">646</text>
-<text x="132" y="373" fill="#9db4d8" text-anchor="end">duc</text>
-<rect x="140" y="363" width="494.5" height="13" rx="3" fill="#4ad6c0"/>
-<text x="640.5" y="373" fill="#e6edf7" font-size="11">638</text>
-<text x="132" y="393" fill="#9db4d8" text-anchor="end">sync_fifo</text>
-<rect x="140" y="383" width="490.7" height="13" rx="3" fill="#4ad6c0"/>
-<text x="636.7" y="393" fill="#e6edf7" font-size="11">633</text>
-<text x="132" y="413" fill="#9db4d8" text-anchor="end">axil_crossbar</text>
-<rect x="140" y="403" width="470.7" height="13" rx="3" fill="#4ad6c0"/>
-<text x="616.7" y="413" fill="#e6edf7" font-size="11">607</text>
-<text x="132" y="433" fill="#9db4d8" text-anchor="end">axil_regfile</text>
-<rect x="140" y="423" width="462.0" height="13" rx="3" fill="#4ad6c0"/>
-<text x="608.0" y="433" fill="#e6edf7" font-size="11">596</text>
-<text x="132" y="453" fill="#9db4d8" text-anchor="end">spi_slave</text>
-<rect x="140" y="443" width="458.8" height="13" rx="3" fill="#4ad6c0"/>
-<text x="604.8" y="453" fill="#e6edf7" font-size="11">592</text>
-<text x="132" y="473" fill="#9db4d8" text-anchor="end">interleaver</text>
-<rect x="140" y="463" width="448.7" height="13" rx="3" fill="#4ad6c0"/>
-<text x="594.7" y="473" fill="#e6edf7" font-size="11">579</text>
-<text x="132" y="493" fill="#9db4d8" text-anchor="end">spi_master</text>
-<rect x="140" y="483" width="390.2" height="13" rx="3" fill="#4ad6c0"/>
-<text x="536.2" y="493" fill="#e6edf7" font-size="11">503</text>
-<text x="132" y="513" fill="#9db4d8" text-anchor="end">axis_fifo</text>
-<rect x="140" y="503" width="385.9" height="13" rx="3" fill="#4ad6c0"/>
-<text x="531.9" y="513" fill="#e6edf7" font-size="11">498</text>
-<text x="132" y="533" fill="#9db4d8" text-anchor="end">viterbi</text>
-<rect x="140" y="523" width="324.5" height="13" rx="3" fill="#4ad6c0"/>
-<text x="470.5" y="533" fill="#e6edf7" font-size="11">419</text>
-<text x="132" y="553" fill="#9db4d8" text-anchor="end">ddc</text>
-<rect x="140" y="543" width="315.5" height="13" rx="3" fill="#4ad6c0"/>
-<text x="461.5" y="553" fill="#e6edf7" font-size="11">407</text>
-<text x="132" y="573" fill="#9db4d8" text-anchor="end">axi_dma</text>
-<rect x="140" y="563" width="292.7" height="13" rx="3" fill="#4ad6c0"/>
-<text x="438.7" y="573" fill="#e6edf7" font-size="11">378</text>
-<text x="132" y="593" fill="#9db4d8" text-anchor="end">fft</text>
-<rect x="140" y="583" width="276.6" height="13" rx="3" fill="#4ad6c0"/>
-<text x="422.6" y="593" fill="#e6edf7" font-size="11">357</text>
-<text x="132" y="613" fill="#9db4d8" text-anchor="end">reed_solomon</text>
-<rect x="140" y="603" width="271.1" height="13" rx="3" fill="#4ad6c0"/>
-<text x="417.1" y="613" fill="#e6edf7" font-size="11">350</text>
-<text x="132" y="633" fill="#9db4d8" text-anchor="end">dram_ctrl</text>
-<rect x="140" y="623" width="242.0" height="13" rx="3" fill="#4ad6c0"/>
-<text x="388.0" y="633" fill="#e6edf7" font-size="11">312</text>
-<text x="132" y="653" fill="#9db4d8" text-anchor="end">noc_router</text>
-<rect x="140" y="643" width="238.4" height="13" rx="3" fill="#4ad6c0"/>
-<text x="384.4" y="653" fill="#e6edf7" font-size="11">308</text>
-<line x1="372.5" y1="52" x2="372.5" y2="662" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 3"/>
-<text x="376.5" y="658" fill="#ffd166" font-size="11">300 MHz target</text>
+<text x="132" y="233" fill="#9db4d8" text-anchor="end">vga_timing</text>
+<rect x="140" y="223" width="620.0" height="13" rx="3" fill="#4ad6c0"/>
+<text x="766.0" y="233" fill="#e6edf7" font-size="11">&gt;800</text>
+<text x="132" y="253" fill="#9db4d8" text-anchor="end">cordic</text>
+<rect x="140" y="243" width="616.4" height="13" rx="3" fill="#4ad6c0"/>
+<text x="762.4" y="253" fill="#e6edf7" font-size="11">795</text>
+<text x="132" y="273" fill="#9db4d8" text-anchor="end">cic_interpolator</text>
+<rect x="140" y="263" width="593.3" height="13" rx="3" fill="#4ad6c0"/>
+<text x="739.3" y="273" fill="#e6edf7" font-size="11">766</text>
+<text x="132" y="293" fill="#9db4d8" text-anchor="end">nco_dds</text>
+<rect x="140" y="283" width="575.2" height="13" rx="3" fill="#4ad6c0"/>
+<text x="721.2" y="293" fill="#e6edf7" font-size="11">742</text>
+<text x="132" y="313" fill="#9db4d8" text-anchor="end">i2c_slave</text>
+<rect x="140" y="303" width="566.8" height="13" rx="3" fill="#4ad6c0"/>
+<text x="712.8" y="313" fill="#e6edf7" font-size="11">731</text>
+<text x="132" y="333" fill="#9db4d8" text-anchor="end">bch</text>
+<rect x="140" y="323" width="551.5" height="13" rx="3" fill="#4ad6c0"/>
+<text x="697.5" y="333" fill="#e6edf7" font-size="11">712</text>
+<text x="132" y="353" fill="#9db4d8" text-anchor="end">intc</text>
+<rect x="140" y="343" width="550.7" height="13" rx="3" fill="#4ad6c0"/>
+<text x="696.7" y="353" fill="#e6edf7" font-size="11">711</text>
+<text x="132" y="373" fill="#9db4d8" text-anchor="end">sram_ctrl</text>
+<rect x="140" y="363" width="542.2" height="13" rx="3" fill="#4ad6c0"/>
+<text x="688.2" y="373" fill="#e6edf7" font-size="11">700</text>
+<text x="132" y="393" fill="#9db4d8" text-anchor="end">i2c_master</text>
+<rect x="140" y="383" width="515.2" height="13" rx="3" fill="#4ad6c0"/>
+<text x="661.2" y="393" fill="#e6edf7" font-size="11">665</text>
+<text x="132" y="413" fill="#9db4d8" text-anchor="end">uart</text>
+<rect x="140" y="403" width="500.9" height="13" rx="3" fill="#4ad6c0"/>
+<text x="646.9" y="413" fill="#e6edf7" font-size="11">646</text>
+<text x="132" y="433" fill="#9db4d8" text-anchor="end">duc</text>
+<rect x="140" y="423" width="494.5" height="13" rx="3" fill="#4ad6c0"/>
+<text x="640.5" y="433" fill="#e6edf7" font-size="11">638</text>
+<text x="132" y="453" fill="#9db4d8" text-anchor="end">sync_fifo</text>
+<rect x="140" y="443" width="490.7" height="13" rx="3" fill="#4ad6c0"/>
+<text x="636.7" y="453" fill="#e6edf7" font-size="11">633</text>
+<text x="132" y="473" fill="#9db4d8" text-anchor="end">axil_crossbar</text>
+<rect x="140" y="463" width="470.7" height="13" rx="3" fill="#4ad6c0"/>
+<text x="616.7" y="473" fill="#e6edf7" font-size="11">607</text>
+<text x="132" y="493" fill="#9db4d8" text-anchor="end">axil_regfile</text>
+<rect x="140" y="483" width="462.0" height="13" rx="3" fill="#4ad6c0"/>
+<text x="608.0" y="493" fill="#e6edf7" font-size="11">596</text>
+<text x="132" y="513" fill="#9db4d8" text-anchor="end">spi_slave</text>
+<rect x="140" y="503" width="458.8" height="13" rx="3" fill="#4ad6c0"/>
+<text x="604.8" y="513" fill="#e6edf7" font-size="11">592</text>
+<text x="132" y="533" fill="#9db4d8" text-anchor="end">interleaver</text>
+<rect x="140" y="523" width="448.7" height="13" rx="3" fill="#4ad6c0"/>
+<text x="594.7" y="533" fill="#e6edf7" font-size="11">579</text>
+<text x="132" y="553" fill="#9db4d8" text-anchor="end">gpio</text>
+<rect x="140" y="543" width="431.0" height="13" rx="3" fill="#4ad6c0"/>
+<text x="577.0" y="553" fill="#e6edf7" font-size="11">556</text>
+<text x="132" y="573" fill="#9db4d8" text-anchor="end">timer</text>
+<rect x="140" y="563" width="409.8" height="13" rx="3" fill="#4ad6c0"/>
+<text x="555.8" y="573" fill="#e6edf7" font-size="11">529</text>
+<text x="132" y="593" fill="#9db4d8" text-anchor="end">spi_master</text>
+<rect x="140" y="583" width="390.2" height="13" rx="3" fill="#4ad6c0"/>
+<text x="536.2" y="593" fill="#e6edf7" font-size="11">503</text>
+<text x="132" y="613" fill="#9db4d8" text-anchor="end">axis_fifo</text>
+<rect x="140" y="603" width="385.9" height="13" rx="3" fill="#4ad6c0"/>
+<text x="531.9" y="613" fill="#e6edf7" font-size="11">498</text>
+<text x="132" y="633" fill="#9db4d8" text-anchor="end">watchdog</text>
+<rect x="140" y="623" width="381.7" height="13" rx="3" fill="#4ad6c0"/>
+<text x="527.7" y="633" fill="#e6edf7" font-size="11">493</text>
+<text x="132" y="653" fill="#9db4d8" text-anchor="end">eth_mac</text>
+<rect x="140" y="643" width="339.3" height="13" rx="3" fill="#4ad6c0"/>
+<text x="485.3" y="653" fill="#e6edf7" font-size="11">438</text>
+<text x="132" y="673" fill="#9db4d8" text-anchor="end">pwm</text>
+<rect x="140" y="663" width="337.5" height="13" rx="3" fill="#4ad6c0"/>
+<text x="483.5" y="673" fill="#e6edf7" font-size="11">435</text>
+<text x="132" y="693" fill="#9db4d8" text-anchor="end">matmul</text>
+<rect x="140" y="683" width="331.9" height="13" rx="3" fill="#4ad6c0"/>
+<text x="477.9" y="693" fill="#e6edf7" font-size="11">428</text>
+<text x="132" y="713" fill="#9db4d8" text-anchor="end">viterbi</text>
+<rect x="140" y="703" width="324.5" height="13" rx="3" fill="#4ad6c0"/>
+<text x="470.5" y="713" fill="#e6edf7" font-size="11">419</text>
+<text x="132" y="733" fill="#9db4d8" text-anchor="end">ddc</text>
+<rect x="140" y="723" width="315.5" height="13" rx="3" fill="#4ad6c0"/>
+<text x="461.5" y="733" fill="#e6edf7" font-size="11">407</text>
+<text x="132" y="753" fill="#9db4d8" text-anchor="end">pcie_endpoint</text>
+<rect x="140" y="743" width="304.1" height="13" rx="3" fill="#4ad6c0"/>
+<text x="450.1" y="753" fill="#e6edf7" font-size="11">392</text>
+<text x="132" y="773" fill="#9db4d8" text-anchor="end">riscv_rv32i</text>
+<rect x="140" y="763" width="298.8" height="13" rx="3" fill="#4ad6c0"/>
+<text x="444.8" y="773" fill="#e6edf7" font-size="11">386</text>
+<text x="132" y="793" fill="#9db4d8" text-anchor="end">axi_dma</text>
+<rect x="140" y="783" width="292.7" height="13" rx="3" fill="#4ad6c0"/>
+<text x="438.7" y="793" fill="#e6edf7" font-size="11">378</text>
+<text x="132" y="813" fill="#9db4d8" text-anchor="end">d2d_bridge</text>
+<rect x="140" y="803" width="284.2" height="13" rx="3" fill="#4ad6c0"/>
+<text x="430.2" y="813" fill="#e6edf7" font-size="11">367</text>
+<text x="132" y="833" fill="#9db4d8" text-anchor="end">fft</text>
+<rect x="140" y="823" width="276.6" height="13" rx="3" fill="#4ad6c0"/>
+<text x="422.6" y="833" fill="#e6edf7" font-size="11">357</text>
+<text x="132" y="853" fill="#9db4d8" text-anchor="end">aes</text>
+<rect x="140" y="843" width="272.4" height="13" rx="3" fill="#4ad6c0"/>
+<text x="418.4" y="853" fill="#e6edf7" font-size="11">351</text>
+<text x="132" y="873" fill="#9db4d8" text-anchor="end">reed_solomon</text>
+<rect x="140" y="863" width="271.1" height="13" rx="3" fill="#4ad6c0"/>
+<text x="417.1" y="873" fill="#e6edf7" font-size="11">350</text>
+<text x="132" y="893" fill="#9db4d8" text-anchor="end">usb_device</text>
+<rect x="140" y="883" width="267.5" height="13" rx="3" fill="#4ad6c0"/>
+<text x="413.5" y="893" fill="#e6edf7" font-size="11">345</text>
+<text x="132" y="913" fill="#9db4d8" text-anchor="end">udp_ip</text>
+<rect x="140" y="903" width="251.8" height="13" rx="3" fill="#4ad6c0"/>
+<text x="397.8" y="913" fill="#e6edf7" font-size="11">325</text>
+<text x="132" y="933" fill="#9db4d8" text-anchor="end">dram_ctrl</text>
+<rect x="140" y="923" width="242.0" height="13" rx="3" fill="#4ad6c0"/>
+<text x="388.0" y="933" fill="#e6edf7" font-size="11">312</text>
+<text x="132" y="953" fill="#9db4d8" text-anchor="end">noc_router</text>
+<rect x="140" y="943" width="238.4" height="13" rx="3" fill="#4ad6c0"/>
+<text x="384.4" y="953" fill="#e6edf7" font-size="11">308</text>
+<line x1="372.5" y1="52" x2="372.5" y2="962" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="376.5" y="958" fill="#ffd166" font-size="11">300 MHz target</text>
 </svg>
