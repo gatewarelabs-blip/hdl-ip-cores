@@ -48,6 +48,21 @@ three-error blocks 11 were flagged and 19 were beyond what the code can detect.
 This code is long established; still, some forward error correction schemes and their use in particular standards may be
 covered by patents. Clearing them for your product is your responsibility.
 
+## Error rate (simulation)
+
+BCH(63,51), t = 2, BPSK with added white Gaussian noise and hard decisions. The Verilog encoder and decoder were simulated with random channel errors; no block with t or fewer errors was decoded wrongly. The lines are bounded-distance theory. These are simulation results, not measurements on hardware.
+
+![Error rate of bch](fig_error_rate.svg)
+
+| Eb/N0 dB | blocks | frame error rate (Verilog) | theory | wrong and not flagged |
+|---:|---:|---:|---:|---:|
+| 3 | 4,000 | 0.394 | 0.399 | 740 |
+| 4 | 4,000 | 0.161 | 0.159 | 301 |
+| 5 | 4,000 | 0.0365 | 0.0389 | 62 |
+| 6 | 4,000 | 0.007 | 0.00533 | 14 |
+
+**Warning:** of 2,394 blocks with more than 2 errors, 1,117 (47%) came out wrong **without** `stat_fail`. If wrong data matters in your design, add a CRC over the data (see `crc_gen`).
+
 <!-- perf:begin -->
 ## Performance
 

@@ -35,6 +35,19 @@ No erasure decoding. When more than T errors occur the failure flag is raised fo
 ## FPGA and ASIC target
 Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. The decoder's inverse table is constant logic (no `initial` block), so it is identical for both targets. Memories are written as arrays: they infer block or distributed RAM in an FPGA flow. In an ASIC flow they become flip-flop arrays; for larger sizes replace them with the foundry's memory-compiler macros behind the same interface. The testbench passes in both modes. Run `python scripts/run_tests.py --target ASIC reed_solomon` to repeat the tests in ASIC mode.
 
+## Error rate (simulation)
+
+RS(204,188), t = 8, BPSK with added white Gaussian noise and hard decisions. The Verilog encoder and decoder were simulated with random channel errors; no block with t or fewer errors was decoded wrongly. The lines are bounded-distance theory. These are simulation results, not measurements on hardware.
+
+![Error rate of reed_solomon](fig_error_rate.svg)
+
+| Eb/N0 dB | blocks | frame error rate (Verilog) | theory | wrong and not flagged |
+|---:|---:|---:|---:|---:|
+| 4.5 | 600 | 0.993 | 0.994 | 0 |
+| 5 | 600 | 0.863 | 0.884 | 0 |
+| 5.5 | 600 | 0.475 | 0.471 | 0 |
+| 6 | 600 | 0.0883 | 0.0982 | 0 |
+
 <!-- perf:begin -->
 ## Performance
 

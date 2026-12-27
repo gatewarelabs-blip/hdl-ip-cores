@@ -33,6 +33,22 @@ Fixed code per instance, rate 1/2 mother code only. Register exchange costs 2^(K
 ## FPGA and ASIC target
 Every module has a `TARGET` parameter (`"FPGA"` by default, or `"ASIC"`). It is passed down to sub-modules. For this core the logic is the same for both targets: the RTL is plain synchronous Verilog with no vendor primitives, no latches and no `initial` blocks. Memories are written as arrays: they infer block or distributed RAM in an FPGA flow. In an ASIC flow they become flip-flop arrays; for larger sizes replace them with the foundry's memory-compiler macros behind the same interface. The testbench passes in both modes. Run `python scripts/run_tests.py --target ASIC viterbi` to repeat the tests in ASIC mode.
 
+## Error rate (simulation)
+
+BPSK with added white Gaussian noise, soft input quantised to 3 bits (step 0.35 of the signal amplitude), default parameters. Simulated with a software model whose output was identical to the Verilog on 11,811 decoded bits. These are simulation results, not measurements on hardware.
+
+![Error rate of viterbi](fig_error_rate.svg)
+
+| Eb/N0 dB | bits simulated | bit errors | bit error rate |
+|---:|---:|---:|---:|
+| 1 | 4,002,000 | 233,833 | 5.8e-02 |
+| 2 | 4,002,000 | 33,533 | 8.4e-03 |
+| 3 | 4,002,000 | 2,452 | 6.1e-04 |
+| 3.5 | 4,002,000 | 602 | 1.5e-04 |
+| 4 | 12,006,000 | 441 | 3.7e-05 |
+| 4.5 | 76,038,000 | 408 | 5.4e-06 |
+| 5 | 284,142,000 | 234 | 8.2e-07 |
+
 <!-- perf:begin -->
 ## Performance
 
