@@ -15,25 +15,25 @@ module ldpc_code (
 );
     always @* begin
         case (idx)
-            5'd0 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd0, 6'd30};
-            5'd1 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd1, 6'd17};
-            5'd2 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd2, 6'd42};
+            5'd0 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd0, 6'd10};
+            5'd1 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd1, 6'd0};
+            5'd2 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd2, 6'd49};
             5'd3 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd4, 6'd1};
             5'd4 : {last, diag, col, shift} = {1'b1, 1'b1, 3'd5, 6'd0};
-            5'd5 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd0, 6'd33};
-            5'd6 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd1, 6'd42};
-            5'd7 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd3, 6'd22};
+            5'd5 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd0, 6'd27};
+            5'd6 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd1, 6'd32};
+            5'd7 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd3, 6'd26};
             5'd8 : {last, diag, col, shift} = {1'b0, 1'b0, 3'd5, 6'd0};
             5'd9 : {last, diag, col, shift} = {1'b1, 1'b1, 3'd6, 6'd0};
-            5'd10: {last, diag, col, shift} = {1'b0, 1'b0, 3'd0, 6'd9};
-            5'd11: {last, diag, col, shift} = {1'b0, 1'b0, 3'd2, 6'd24};
-            5'd12: {last, diag, col, shift} = {1'b0, 1'b0, 3'd3, 6'd0};
+            5'd10: {last, diag, col, shift} = {1'b0, 1'b0, 3'd0, 6'd50};
+            5'd11: {last, diag, col, shift} = {1'b0, 1'b0, 3'd2, 6'd5};
+            5'd12: {last, diag, col, shift} = {1'b0, 1'b0, 3'd3, 6'd22};
             5'd13: {last, diag, col, shift} = {1'b0, 1'b0, 3'd4, 6'd0};
             5'd14: {last, diag, col, shift} = {1'b0, 1'b0, 3'd6, 6'd0};
             5'd15: {last, diag, col, shift} = {1'b1, 1'b1, 3'd7, 6'd0};
-            5'd16: {last, diag, col, shift} = {1'b0, 1'b0, 3'd1, 6'd23};
-            5'd17: {last, diag, col, shift} = {1'b0, 1'b0, 3'd2, 6'd30};
-            5'd18: {last, diag, col, shift} = {1'b0, 1'b0, 3'd3, 6'd17};
+            5'd16: {last, diag, col, shift} = {1'b0, 1'b0, 3'd1, 6'd35};
+            5'd17: {last, diag, col, shift} = {1'b0, 1'b0, 3'd2, 6'd7};
+            5'd18: {last, diag, col, shift} = {1'b0, 1'b0, 3'd3, 6'd32};
             5'd19: {last, diag, col, shift} = {1'b0, 1'b0, 3'd4, 6'd1};
             5'd20: {last, diag, col, shift} = {1'b1, 1'b0, 3'd7, 6'd0};
             default: {last, diag, col, shift} = 11'd0;

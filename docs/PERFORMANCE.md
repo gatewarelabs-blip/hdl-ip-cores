@@ -31,7 +31,7 @@ Post-route, out-of-context Vivado 2026.2 runs for **xcau10p-ffvb676-2-e (Artix U
 | i2c_slave | 52 | 37 | 0 | 0 | +1.966 | 731 | met |
 | intc | 75 | 69 | 0 | 0 | +1.926 | 711 | met |
 | interleaver | 96 | 53 | 0 | 0 | +1.606 | 579 | met |
-| ldpc | 276 | 94 | 0 | 1 | +0.174 | 317 | met |
+| ldpc | 274 | 94 | 0 | 1 | +0.276 | 327 | met |
 | matmul | 281 | 288 | 14 | 0 | +0.998 | 428 | met |
 | nco_dds | 932 | 948 | 0 | 0 | +1.986 | 742 | met |
 | noc_router | 1928 | 770 | 0 | 0 | +0.083 | 308 | met |

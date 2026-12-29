@@ -6,7 +6,9 @@
 //    Decoding starts by itself and stops early when all checks are satisfied
 //    (or after MAXIT iterations).
 //  * Output: the 216 information bits, one per clock (out_last on the final one),
-//    then stat_valid with stat_iter and stat_ok. No back-pressure.
+//    then stat_valid with stat_iter and stat_ok.
+//  * Back-pressure: a bit is taken when out_valid and out_ready are both high; the output
+//    holds otherwise. Tie out_ready to 1 if the receiver is always ready.
 //  * About 2600 clocks per iteration.
 // -----------------------------------------------------------------------------
 `timescale 1ns/1ps
@@ -19,6 +21,7 @@ module ldpc_decoder #(
     input  wire              in_valid,
     input  wire signed [5:0] in_llr,
     output wire              in_ready,
+    input  wire              out_ready,
     output reg               out_valid,
     output reg               out_data,
     output reg               out_first,
@@ -58,6 +61,7 @@ module ldpc_decoder #(
     reg signed [5:0] msg [0:2047];
     reg signed [7:0] app_q;
     reg signed [5:0] msg_q;
+    wire             adv = !out_valid || out_ready;   // output stage may move
 
     reg signed [7:0] a_r [0:7];          // values read for the current check
     reg signed [5:0] r_r [0:7];
@@ -93,7 +97,7 @@ module ldpc_decoder #(
     reg  [10:0]       ma_r [0:7];
     always @(posedge clk) begin
         if (app_we) app[app_wa] <= app_wd;
-        app_q <= app[app_ra];
+        if (st != OUT || adv) app_q <= app[app_ra];
         if (st == WR) msg[ma_r[k]] <= rnew;
         msg_q <= msg[msg_addr];
     end
@@ -101,9 +105,11 @@ module ldpc_decoder #(
     reg o1, o1f, o1l;
     always @(posedge clk) begin
         p_v <= 1'b0;
-        o1 <= 1'b0; o1f <= 1'b0; o1l <= 1'b0;
-        out_valid <= o1; out_first <= o1f; out_last <= o1l;
-        out_data  <= app_q[7];
+        if (adv) begin
+            o1 <= 1'b0; o1f <= 1'b0; o1l <= 1'b0;
+            out_valid <= o1; out_first <= o1f; out_last <= o1l;
+            out_data  <= app_q[7];
+        end
         stat_valid <= 1'b0;
 
         // second half of a read: data are back from the RAMs
@@ -156,10 +162,10 @@ module ldpc_decoder #(
                 end
             end
             OUT: begin
-                if (n != K) begin
+                if (adv && n != K) begin
                     o1 <= 1'b1; o1f <= (n == 0); o1l <= (n == K - 1);
                     n <= n + 1'b1;
-                end else if (!o1 && !out_valid) begin
+                end else if (n == K && !o1 && !out_valid) begin
                     stat_valid <= 1'b1; st <= LOAD; n <= 0;
                 end
             end

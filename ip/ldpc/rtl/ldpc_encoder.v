@@ -3,7 +3,9 @@
 //
 //  * Send 216 information bits (one per clock, in_valid & in_ready). The core then
 //    solves the parity bits (about 2100 clocks) and streams the 432-bit codeword out:
-//    information first, then parity; out_last on the final bit. No back-pressure.
+//    information first, then parity; out_last on the final bit.
+//  * Back-pressure: a bit is taken when out_valid and out_ready are both high; the output
+//    holds otherwise. Tie out_ready to 1 if the receiver is always ready.
 //  * Parity is solved in two passes. Pass 1: adding all four layers cancels every
 //    parity column except column 4, so p4 = XOR of all information circulants.
 //    Pass 2: layers 0, 1, 2 then give columns 5, 6, 7, one bit per check.
@@ -17,6 +19,7 @@ module ldpc_encoder #(
     input  wire in_valid,
     input  wire in_data,
     output wire in_ready,
+    input  wire out_ready,
     output reg  out_valid,
     output reg  out_data,
     output reg  out_first,
@@ -43,6 +46,7 @@ module ldpc_encoder #(
 
     reg       cb [0:511];
     reg       q;
+    wire      adv = !out_valid || out_ready;   // output stage may move
     reg       p_v, p_first, p_use, p_wr;
     reg [8:0] p_dst;
     reg       acc;
@@ -58,16 +62,18 @@ module ldpc_encoder #(
     wire [8:0] raddr = (st == OUT) ? n : bit_addr;
     always @(posedge clk) begin
         if (we) cb[waddr] <= wdata;
-        q <= cb[raddr];
+        if (st != OUT || adv) q <= cb[raddr];
     end
 
     reg o1, o1f, o1l;
     always @(posedge clk) begin
         p_v <= 1'b0;
         if (p_v) acc <= xorv;
-        o1 <= 1'b0; o1f <= 1'b0; o1l <= 1'b0;
-        out_valid <= o1; out_first <= o1f; out_last <= o1l;
-        out_data  <= q;
+        if (adv) begin
+            o1 <= 1'b0; o1f <= 1'b0; o1l <= 1'b0;
+            out_valid <= o1; out_first <= o1f; out_last <= o1l;
+            out_data  <= q;
+        end
         if (rst) begin
             st <= LOAD; n <= 0; out_valid <= 1'b0; o1 <= 1'b0; pass2 <= 1'b0;
         end else begin
@@ -104,10 +110,11 @@ module ldpc_encoder #(
                     i <= 0; layer <= layer + 1'b1; e <= e + 1'b1; efirst <= e + 1'b1; st <= ENC;
                 end else begin st <= OUT; n <= 0; end
             end
-            OUT: begin
-                o1 <= 1'b1; o1f <= (n == 0); o1l <= (n == N - 1);
-                if (n == N - 1) begin st <= LOAD; n <= 0; end
-                else n <= n + 1'b1;
+            OUT: begin                   // stay here until the last bit has been taken
+                if (adv && n != N) begin
+                    o1 <= 1'b1; o1f <= (n == 0); o1l <= (n == N - 1);
+                    n <= n + 1'b1;
+                end else if (n == N && !o1 && !out_valid) begin st <= LOAD; n <= 0; end
             end
             default: st <= LOAD;
             endcase

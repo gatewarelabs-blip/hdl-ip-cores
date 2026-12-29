@@ -8,7 +8,7 @@ without cycles of length 4 or 6. `python ldpc_ref.py` re-checks the length-4 con
 import math, pathlib, random
 
 Z, MB, NB, KB = 54, 4, 8, 4
-SEED = 12
+SEED = 249
 N, K = NB * Z, KB * Z
 INFO_ROWS = [(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)]        # rows used by information column c
 # parity part ("dual diagonal"): column 4 sits in rows 0, 2, 3 with shifts 1, 0, 1; columns 5..7 in two rows each,
