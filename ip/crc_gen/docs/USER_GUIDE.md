@@ -71,3 +71,29 @@ Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
 ![Waveform of crc_gen](fig_waveform.svg)
 
 <!-- perf:end -->
+
+## Setup tool
+
+`tools/crc_setup.py` (Python 3, standard library only) gives the parameters for this core, so you do not have
+to work out bit order or the reflected `INIT` by hand.
+
+```
+python tools/crc_setup.py list
+python tools/crc_setup.py verilog CRC-16/MODBUS --dw 32 --check
+python tools/crc_setup.py calc CRC-32 --text 123456789
+python tools/crc_setup.py identify 010300000002C40B 1103006B00037687
+```
+
+| Command | Result |
+|---|---|
+| `list` | the named CRCs the tool knows |
+| `verilog` | `crc_gen` and `crc_check` instances to paste, for a named or a custom CRC |
+| `calc` | the CRC of hex bytes, text or a file |
+| `identify` | which named CRCs fit captured frames (payload followed by CRC) |
+
+For a custom CRC give `--width`, `--poly`, `--init`, `--xorout` and, for MSB-first order, `--no-reflect`, using
+the values as published. Note that with `REFLECT=1` the core's `INIT` parameter is the published value with its
+bits reversed; the tool does this for you. `--check` needs Icarus Verilog and simulates both modules against
+the tool's own calculation. The core has one `REFLECT` setting, so CRCs that reflect input but not output (or
+the reverse) are not supported.
+
