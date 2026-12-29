@@ -41,6 +41,7 @@ Post-route, out-of-context Vivado 2026.2 runs for **xcau10p-ffvb676-2-e (Artix U
 | riscv_rv32i | 901 | 411 | 0 | 4 | +0.740 | 386 | met |
 | rr_arbiter | 15 | 4 | 0 | 0 | +2.509 | >800 | met |
 | scrambler | 12 | 16 | 0 | 0 | +2.703 | >800 | met |
+| sha3 | 4618 | 1649 | 0 | 0 | +0.563 | 361 | met |
 | spi_master | 394 | 152 | 0 | 0 | +1.347 | 503 | met |
 | spi_slave | 166 | 118 | 0 | 0 | +1.644 | 592 | met |
 | sram_ctrl | 38 | 76 | 0 | 0 | +1.904 | 700 | met |
@@ -53,4 +54,4 @@ Post-route, out-of-context Vivado 2026.2 runs for **xcau10p-ffvb676-2-e (Artix U
 | viterbi | 4089 | 4166 | 0 | 0 | +0.945 | 419 | met |
 | watchdog | 310 | 329 | 0 | 0 | +1.303 | 493 | met |
 
-46 of 46 measured cores meet 300 MHz.
+47 of 47 measured cores meet 300 MHz.

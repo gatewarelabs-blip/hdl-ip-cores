@@ -89,6 +89,7 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 | [`riscv_rv32i`](ip/riscv_rv32i) **A** | RISC-V RV32I processor with RAM | Small multi-cycle core for learning; no interrupts or debug. Official architecture tests not run. *Advanced: 5-stage pipeline with multiply and divide, machine-mode CSRs, precise exceptions and interrupts* |
 | [`matmul`](ip/matmul) **A** | Systolic matrix multiply engine | N x N INT8 array over AXI-Stream with exact INT32 results. *Advanced: run-time matrix sizes with tiling, INT8, BF16 and FP8 formats* |
 | [`aes`](ip/aes) **A** | AES-128 encryption and decryption | FIPS 197 block cipher, one round per clock. Not side-channel hardened, not FIPS 140 validated; export rules may apply. *Advanced: 128/192/256-bit keys, ECB, CTR and GCM* |
+| [`sha3`](ip/sha3) **A** | SHA-3 and SHAKE hash core | FIPS 202, one Keccak round per clock. Not side-channel hardened, not NIST validated. *Advanced: run-time function and output length, unlimited SHAKE output, cSHAKE/KMAC padding byte, more rounds per clock* |
 
 Every IP has a user guide in `ip/<name>/docs/USER_GUIDE.md`: parameters, ports, timing, usage, verification and limitations.
 

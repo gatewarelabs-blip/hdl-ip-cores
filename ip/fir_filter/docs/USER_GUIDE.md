@@ -52,3 +52,24 @@ Taken from this core's own testbench (Icarus Verilog), busiest 36-clock window:
 ![Waveform of fir_filter](fig_waveform.svg)
 
 <!-- perf:end -->
+
+## Coefficient design tool
+
+`tools/fir_design.py` (Python 3, standard library only) designs a low-pass, high-pass or band-pass filter,
+rounds it to the core's coefficient width, and writes the parameters and instance ready to paste.
+
+```
+python tools/fir_design.py lowpass --fs 100e6 --cutoff 5e6 --transition 2e6 --atten 60 --check
+```
+
+| Output | Content |
+|---|---|
+| `fir_coeffs.vh` | `FIR_N`, `FIR_CW`, `FIR_SHIFT`, `FIR_COEFFS` and a commented instance |
+| `fir_response.svg` | frequency response, floating point against fixed point |
+| screen | tap count, pass-band deviation and stop-band attenuation measured after rounding |
+
+`--check` needs Icarus Verilog: it simulates the RTL with random and full-scale data and compares every
+output sample with the same arithmetic in Python. The method is a Kaiser-windowed sinc, which is simple and
+predictable but uses more taps than an equiripple (Parks-McClellan) design. The tool warns when the rounded
+coefficients miss the requested attenuation.
+
