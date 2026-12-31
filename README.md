@@ -33,8 +33,10 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 | [`uart`](ip/uart) | UART transmitter and receiver | Mid-bit sampling, glitch rejection, run-time baud, data bits, parity and stop bits |
 | [`spi_master`](ip/spi_master) | SPI master | Run-time divider, modes 0-3, word length, bit order |
 | [`spi_slave`](ip/spi_slave) | SPI slave (counterpart of `spi_master`) | Single system clock domain, modes 0-3, 2..32-bit words, bit order, bursts |
+| [`qspi_flash`](ip/qspi_flash) **A** | QSPI NOR flash controller with execute-in-place | AXI4-Lite registers and read window, program and erase. Simulation against our own flash model; flash pin timing not analysed; no hardware testing. *Advanced: run-time commands, lanes, dummy cycles, address width and clock divider* |
 | [`i2c_master`](ip/i2c_master) | I2C master | Repeated start, clock stretching, run-time SCL speed |
 | [`i2c_slave`](ip/i2c_slave) | I2C slave (counterpart of `i2c_master`) | Run-time 7-bit address, read and write, clock stretching |
+| [`i3c_basic`](ip/i3c_basic) | I3C Basic controller and target | Address assignment, private transfers, common CCCs, in-band interrupts, error recovery. Not certified or conformance tested; no Hot-Join or controller hand-over. **MIPI patent terms apply to products: see the guide** |
 | [`axil_regfile`](ip/axil_regfile) | AXI4-Lite register bank | Byte strobes, read-only registers, SLVERR |
 | [`rr_arbiter`](ip/rr_arbiter) | Round-robin arbiter | Loop-free, scalable, run-time enables and policy |
 | [`gpio`](ip/gpio) | GPIO with interrupts (AXI4-Lite) | Per-pin direction, edge interrupts, set/clear/toggle, edge recorder with clock counts |
@@ -88,12 +90,14 @@ All cores below are the **basic edition**. Cores marked **A** also have an **adv
 |----|-----------|---------------|
 | [`riscv_rv32i`](ip/riscv_rv32i) **A** | RISC-V RV32I processor with RAM | Small multi-cycle core for learning; no interrupts or debug. Official architecture tests not run. *Advanced: 5-stage pipeline with multiply and divide, machine-mode CSRs, precise exceptions and interrupts* |
 | [`matmul`](ip/matmul) **A** | Systolic matrix multiply engine | N x N INT8 array over AXI-Stream with exact INT32 results. *Advanced: run-time matrix sizes with tiling, INT8, BF16 and FP8 formats* |
+| [`fpu`](ip/fpu) **A** | Floating-point add, subtract and multiply | FP32 or BF16. Not IEEE 754 certified; no hardware testing. *Advanced: run-time FP32, BF16 and FP8 formats* |
 | [`aes`](ip/aes) **A** | AES-128 encryption and decryption | FIPS 197 block cipher, one round per clock. Not side-channel hardened, not FIPS 140 validated; export rules may apply. *Advanced: 128/192/256-bit keys, ECB, CTR and GCM* |
 | [`sha3`](ip/sha3) **A** | SHA-3 and SHAKE hash core | FIPS 202, one Keccak round per clock. Not side-channel hardened, not NIST validated. *Advanced: run-time function and output length, unlimited SHAKE output, cSHAKE/KMAC padding byte, more rounds per clock* |
+| [`mlkem`](ip/mlkem) **A** | ML-KEM (FIPS 203) post-quantum key encapsulation | Key generation, encapsulation, decapsulation. Not side-channel protected, not NIST validated; no hardware testing. *Advanced: parameter set selectable at run time* |
 
 Every IP has a user guide in `ip/<name>/docs/USER_GUIDE.md`: parameters, ports, timing, usage, verification and limitations.
 
-**Paired functions are all present.** Transmit and receive halves exist for every pair: `scrambler` / `descrambler`, `interleaver` / `deinterleaver`, `conv_interleaver` / `conv_deinterleaver`, `crc_gen` / `crc_check`, `fft_r2sdf` / `ifft_r2sdf`, `rs_encoder` / `rs_decoder`, `conv_encoder` / `viterbi_decoder`, `uart_tx` / `uart_rx`, `spi_master` / `spi_slave`, `i2c_master` / `i2c_slave`, `cic_decimator` / `cic_interpolator`, `ddc` / `duc`, `aes_encrypt` / `aes_decrypt`, `bch_encoder` / `bch_decoder`, `ldpc_encoder` / `ldpc_decoder`, `eth_mac_tx` / `eth_mac_rx`, `udp_ip_tx` / `udp_ip_rx`. The advanced editions have the same pairs.
+**Paired functions are all present.** Transmit and receive halves exist for every pair: `scrambler` / `descrambler`, `interleaver` / `deinterleaver`, `conv_interleaver` / `conv_deinterleaver`, `crc_gen` / `crc_check`, `fft_r2sdf` / `ifft_r2sdf`, `rs_encoder` / `rs_decoder`, `conv_encoder` / `viterbi_decoder`, `uart_tx` / `uart_rx`, `spi_master` / `spi_slave`, `i2c_master` / `i2c_slave`, `i3c_controller` / `i3c_target`, `cic_decimator` / `cic_interpolator`, `ddc` / `duc`, `aes_encrypt` / `aes_decrypt`, `bch_encoder` / `bch_decoder`, `ldpc_encoder` / `ldpc_decoder`, `eth_mac_tx` / `eth_mac_rx`, `udp_ip_tx` / `udp_ip_rx`. The advanced editions have the same pairs.
 
 ### On the roadmap
 Advanced editions of the crossbar, DMA and NoC router (pipelining, multiple outstanding transactions, scatter-gather, adaptive routing and QoS), and further interfaces. Roadmap items are not available yet.
@@ -135,7 +139,7 @@ scripts/          run_tests.py, gen_tables.py (CORDIC arctan / FFT twiddle gener
 ```
 
 ## Status and honesty note
-All testbenches pass in Icarus Verilog; DSP cores are checked against floating-point reference models, and the SoC cores against protocol-checking behavioural models (the NoC router in whole random-traffic meshes). Post-route Vivado 2026.2 results are in [docs/PERFORMANCE.md](docs/PERFORMANCE.md) (Artix UltraScale+ `xcau10p`, 300 MHz constraint, default parameters); `gpio`, `pwm`, `noc_fabric` and `pcie_endpoint` give theirs in their user guides; they are indicative, not sign-off numbers. The cores are verified in simulation (and timing-checked in Vivado) but are not certified or silicon-proven; standard-compliance testing is the integrator's responsibility.
+All testbenches pass in Icarus Verilog; DSP cores are checked against floating-point reference models, and the SoC cores against protocol-checking behavioural models (the NoC router in whole random-traffic meshes). Post-route Vivado 2026.2 results are in [docs/PERFORMANCE.md](docs/PERFORMANCE.md) (Artix UltraScale+ `xcau10p`, 300 MHz constraint, default parameters); `gpio`, `pwm`, `noc_fabric`, `pcie_endpoint` and `mlkem` give theirs in their user guides; they are indicative, not sign-off numbers. The cores are verified in simulation (and timing-checked in Vivado) but are not certified or silicon-proven; standard-compliance testing is the integrator's responsibility.
 
 ## Support this work
 If these cores save you time, please consider supporting further open-source IP development:

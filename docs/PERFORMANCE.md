@@ -26,9 +26,11 @@ Post-route, out-of-context Vivado 2026.2 runs for **xcau10p-ffvb676-2-e (Artix U
 | eth_mac | 237 | 262 | 0 | 0 | +1.049 | 438 | met |
 | fft | 797 | 761 | 20 | 3 | +0.531 | 357 | met |
 | fir_filter | 38 | 1 | 16 | 0 | +2.446 | >800 | met |
+| fpu | 734 | 506 | 2 | 0 | +0.647 | 372 | met |
 | gpio | 218 | 208 | 0 | 0 | +1.535 | 556 | met |
 | i2c_master | 59 | 76 | 0 | 0 | +1.829 | 665 | met |
 | i2c_slave | 52 | 37 | 0 | 0 | +1.966 | 731 | met |
+| i3c_basic | 324 | 212 | 0 | 0 | +0.990 | 427 | met |
 | intc | 75 | 69 | 0 | 0 | +1.926 | 711 | met |
 | interleaver | 96 | 53 | 0 | 0 | +1.606 | 579 | met |
 | ldpc | 274 | 94 | 0 | 1 | +0.276 | 327 | met |
@@ -37,6 +39,7 @@ Post-route, out-of-context Vivado 2026.2 runs for **xcau10p-ffvb676-2-e (Artix U
 | noc_router | 1928 | 770 | 0 | 0 | +0.083 | 308 | met |
 | pcie_endpoint | 407 | 226 | 0 | 0 | +0.785 | 392 | met |
 | pwm | 239 | 276 | 0 | 0 | +1.037 | 435 | met |
+| qspi_flash | 449 | 453 | 0 | 0 | +1.322 | 497 | met |
 | reed_solomon | 1654 | 968 | 0 | 0.5 | +0.475 | 350 | met |
 | riscv_rv32i | 901 | 411 | 0 | 4 | +0.740 | 386 | met |
 | rr_arbiter | 15 | 4 | 0 | 0 | +2.509 | >800 | met |
@@ -54,4 +57,4 @@ Post-route, out-of-context Vivado 2026.2 runs for **xcau10p-ffvb676-2-e (Artix U
 | viterbi | 4089 | 4166 | 0 | 0 | +0.945 | 419 | met |
 | watchdog | 310 | 329 | 0 | 0 | +1.303 | 493 | met |
 
-47 of 47 measured cores meet 300 MHz.
+50 of 50 measured cores meet 300 MHz.

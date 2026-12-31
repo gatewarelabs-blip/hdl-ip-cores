@@ -1,0 +1,9 @@
+../sha3/rtl/keccak_round.v
+rtl/mlkem_modmul.v
+rtl/mlkem_ram.v
+rtl/mlkem_zeta.v
+rtl/mlkem_hash.v
+rtl/mlkem_poly.v
+rtl/mlkem.v
+tb/mlkem_vec_k4.v
+tb/tb_mlkem_k4.v
